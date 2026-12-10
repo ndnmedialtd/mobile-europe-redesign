@@ -36,7 +36,7 @@ for f in sorted(OUT.glob('*.html')):
     t = re.sub(r'<div class="nl"><h4>Get the newsletter</h4>.*?</div>', BOARD_BOX, t)
     t = re.sub(r'(<body[^>]*class=")', r'\1d2d ', t, count=1)
     t = t.replace(' – Mobile Europe mockup</title>', ' – Mobile Europe D2D mockup</title>').replace('Mobile Europe – D2A homepage mockup', 'Mobile Europe – D2D homepage mockup')
-    t = re.sub(r'(styles\.css|shared\.js)\?v=\d+', r'\1?v=d2d23', t)
+    t = re.sub(r'(styles\.css|shared\.js)\?v=\d+', r'\1?v=d2d24', t)
     f.write_text(t)
 
 # ---- homepage ----
@@ -459,7 +459,7 @@ js += r"""
 js = js.replace("['news.html', 'news', 'News'], ['insights.html', 'insights', 'Insights'], ['cxo.html', 'cxo', 'CxO Zone'], ['white-papers.html', 'white-papers', 'White Paper Hub'], ['videos.html', 'videos', 'Videos'], ['events.html', 'events', 'Events'], ['category-5g.html'",
                 "['news.html', 'news', 'News'], ['channels.html', 'topics', 'Channels'], ['insights.html', 'insights', 'Insights'], ['cxo.html', 'cxo', 'CxO Zone'], ['white-papers.html', 'white-papers', 'White Paper Hub'], ['videos.html', 'videos', 'Videos'], ['events.html', 'events', 'Events'], ['category-5g.html'", 1)
 js = js.replace("    if (/^me-redesign(-d2c)?$/.test(sel.value) && ONLY_NEW.includes(file)) file = 'index.html';",
-                "    if (/^me-redesign(-d2c)?$/.test(sel.value) && ONLY_NEW.includes(file)) file = 'index.html';\n    if (file === 'channels.html' && !/d2[defg]$/.test(sel.value)) file = 'news.html';", 1)
+                "    if (/^me-redesign(-d2c)?$/.test(sel.value) && ONLY_NEW.includes(file)) file = 'index.html';\n    if (file === 'channels.html' && !/(d2[defg]|d3)$/.test(sel.value)) file = 'news.html';", 1)
 assert "['channels.html', 'topics', 'Channels']" in js and "file === 'channels.html'" in js
 js += r"""
 
