@@ -117,7 +117,7 @@ window.PIN = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><p
   <footer class="site"><div class="wrap">
     <div class="cols">
       <div>
-        <a class="foot-logo" href="index.html"><img src="https://www.mobileeurope.co.uk/wp-content/uploads/2025/08/MobileEurope-logo-wide-strap-white-v1.png" alt="Mobile Europe: Communications infrastructure and digital services in EMEA" width="1000" height="176"></a>
+        <a class="foot-logo" href="index.html" aria-label="Mobile Europe home"><span class="mh-sq" aria-hidden="true"><b>MOBILE</b><b>EUROPE</b></span></a>
         <p style="margin-top:12px;max-width:300px">Covering communications infrastructure and digital services in EMEA.</p>
       </div>
       <div><h5>Editorial</h5><a href="news.html">News</a><a href="insights.html">Insights</a><a href="cxo.html">CxO Zone</a><a href="white-papers.html?f=whitepapers">Whitepapers</a><a href="videos.html">Videos</a></div>
@@ -737,7 +737,7 @@ document.querySelectorAll('h1.ptitle').forEach(h => {
   const nav = document.querySelector('.cv-sections'); if (!nav) return;
   if (['brief', 'brief-event', 'res'].includes(document.body.dataset.page)) return;  // not on The Briefing / Research pages
   const bar = document.createElement('div'); bar.className = 'stk';
-  bar.innerHTML = `<div class="wrap stk-in"><a class="stk-me" href="index.html" aria-label="Mobile Europe home"><img src="../brand/me-mark.png" alt="" width="400" height="400"></a><nav class="stk-tabs" aria-label="Sections">${nav.querySelector('.wrap').innerHTML}</nav></div>`;
+  bar.innerHTML = `<div class="wrap stk-in"><a class="stk-me" href="index.html" aria-label="Mobile Europe home"><span class="mh-sq" aria-hidden="true"><b>MOBILE</b><b>EUROPE</b></span></a><nav class="stk-tabs" aria-label="Sections">${nav.querySelector('.wrap').innerHTML}</nav></div>`;
   bar.querySelectorAll('[aria-current]').forEach(a => a.removeAttribute('aria-current'));
   bar.querySelectorAll('[data-dd]').forEach(a => { a.removeAttribute('data-dd'); a.removeAttribute('aria-haspopup'); a.removeAttribute('aria-expanded'); });
   document.body.append(bar);

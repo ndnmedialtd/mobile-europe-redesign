@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'me-redesign-d2g'
 OUT = ROOT / 'me-redesign-d4'
-VER = 'd4a1'
+VER = 'd4a2'
 
 if OUT.exists():
     shutil.rmtree(OUT)
@@ -147,6 +147,11 @@ js = JS.read_text()
 js = js.replace('<option value="me-redesign-d3">D3</option></select>', '<option value="me-redesign-d3">D3</option><option value="me-redesign-d4">D4</option></select>', 1)
 js = js.replace('(?:-d2[a-g]|-d3)?', '(?:-d2[a-g]|-d3|-d4)?', 1)
 js = js.replace("/(d2[defg]|d3)$/", "/(d2[defg]|d3|d4)$/", 1)
+# sticky bar and footer: the small red Mobile Europe square instead of the ME mark / wide logo
+SQ = '<span class="mh-sq" aria-hidden="true"><b>MOBILE</b><b>EUROPE</b></span>'
+js = js.replace('<img src="../brand/me-mark.png" alt="" width="400" height="400">', SQ, 1)
+js, k = re.subn(r'(<a class="foot-logo" href="index.html")><img [^>]*>', r'\1 aria-label="Mobile Europe home">' + SQ, js)
+assert k == 1 and 'stk-me" href="index.html" aria-label="Mobile Europe home"><span class="mh-sq"' in js
 assert 'me-redesign-d4' in js
 JS.write_text(js)
 
@@ -170,6 +175,10 @@ CSS = """
 .d4 .mh-sq b{display:block;font-weight:900}
 .d4 .mh-name{font:400 34px/1 var(--slab);text-transform:uppercase;letter-spacing:.01em;color:var(--ink)}
 @media (max-width:760px){.d4 .mh-sq{width:32px;height:32px;font-size:7.2px;padding:0 0 3px 3px}.d4 .mh-name{font-size:26px}}
+/* sticky bar and footer use the same red square */
+.d4 .stk-me .mh-sq{width:38px;height:38px;font-size:8.6px;padding:0 0 3px 4px}
+.d4 .foot-logo .mh-sq{width:64px;height:64px;font-size:14.5px;padding:0 0 6px 6px}
+@media (max-width:760px){.d4 .stk-me .mh-sq{width:32px;height:32px;font-size:7.2px;padding:0 0 3px 3px}}
 /* Homepage: holding slide for the next Briefing (before speakers are announced) - spans the visible width */
 .d4 .sn-grid > .sn-hold{grid-column:span 2;display:flex;align-items:center;padding:34px 40px;min-height:250px}
 @media (max-width:1100px){.d4 .sn-grid > .sn-hold{grid-column:span 1;padding:24px}}
