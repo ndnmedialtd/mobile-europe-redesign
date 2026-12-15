@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'me-redesign-d2g'
 OUT = ROOT / 'me-redesign-d4'
-VER = 'd4a4'
+VER = 'd4a21'
 
 if OUT.exists():
     shutil.rmtree(OUT)
@@ -118,7 +118,7 @@ t = hp.read_text()
 # small site logo square instead of the "ME" mark beside THE BRIEFING
 old_logo = '<a class="mh-logo" href="the-briefing.html"><img src="../brand/me-the-briefing-logo.png" alt="ME The Briefing" width="1240" height="159"></a>'
 assert old_logo in t
-t = t.replace(old_logo, '<a class="mh-logo mh-built" href="the-briefing.html" aria-label="The Briefing from Mobile Europe"><span class="mh-sq" aria-hidden="true"><b>MOBILE</b><b>EUROPE</b></span><span class="mh-name">The Briefing</span></a>')
+t = t.replace(old_logo, '<a class="mh-logo mh-built" href="the-briefing.html" aria-label="The Briefing from Mobile Europe"><span class="mh-sq" aria-hidden="true"><b>MOBILE</b><b>EUROPE</b></span><img class="mh-word" src="../brand/the-briefing-wordmark.png" alt="The Briefing" width="1290" height="136"></a>')
 # holding slide: until the next Briefing has speakers, the first slide shows the event itself;
 # the dummy speaker panels follow on the next slide (kept for development)
 old_ev = "date: '2027-02-04', title: 'The critical role of telcos in defence', href: 'briefing-defence.html', cta: 'Register free' },"
@@ -183,11 +183,102 @@ assert "cls: 'brief t-security'" in t
 assert 'speakersAnnounced: true' in t
 hp.write_text(t)
 
+# ---------- homepage Briefing panel to the rough (15 Dec 2026) ----------
+# header: THE BRIEFING | <TOPIC> | SPEAKING NEXT; cards: days top right, photo with NEW, two-line name, role and org,
+# event lozenge in the topic colour at the bottom (grows upwards for a two-line title); whole card links to the event
+t = hp.read_text()
+t = t.replace('<h2>Speaking next</h2>', '<h2 class="mh-sub"><span>Speaking next</span></h2>', 1)
+assert '<h2 class="mh-sub">' in t
+t, k = re.subn(r"SP\.map\(\(\[e, n, r, o, img, bio, tag\]\) => \{.*?\}\)\.join\(''\);", r"""SP.map(([e, n, r, o, img, bio, tag]) => { const ev = EV[e];
+    const d = Math.max(0, Math.floor((new Date(ev.date + 'T09:30:00Z') - new Date()) / 864e5));  // whole days, same as the event countdown
+    const sp = n.indexOf(' '), first = sp > 0 ? n.slice(0, sp) : n, rest = sp > 0 ? n.slice(sp + 1) : '';
+    return `
+    <a class="sn sn2 ${ev.cls}" href="${ev.href}">
+      <span class="sn2-days">${ev.topic ? `<span class="sn2-topic">${ev.topic}</span>` : ''}${d === 0 ? 'Today' : `<b class="sn2-d" data-d="${d}">${d}</b> ${d === 1 ? 'day' : 'days'}`}</span>
+      <div class="sn-lead"><img src="${U + img}" alt="" loading="lazy">${isNew(n) ? '<span class="sn-new">New</span>' : ''}</div>
+      <div class="sn2-body">
+        <h3 class="sn2-name"><span>${first}</span> <span>${rest}</span></h3>
+        <p class="sn2-role">${r}, ${o}</p>
+        <div class="sn2-loz"><p class="sn2-evt">${ev.title}</p><small class="sn2-when">${ev.name} • ${ev.when.replace(/ · /g, ' • ')}</small></div>
+      </div>
+    </a>`; }).join('');
+  // days to go: worked out from the event date on every visit; the digits roll into place when the card comes into view
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const run = el => window.meOdoRoll(el, +el.dataset.d, 1, .1);
+    const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { io.unobserve(x.target); run(x.target); } }), { threshold: .6 });
+    document.querySelectorAll('#sn-grid .sn2-d').forEach(el => io.observe(el));
+  }""", t, count=1, flags=re.S)
+assert k == 1
+hp.write_text(t)
+
+# ---------- 4 Feb Briefing page: no "Read before the Briefing" box under the agenda ----------
+bd = OUT / 'briefing-defence.html'
+t = bd.read_text()
+t, k = re.subn(r'\s*<div class="ev-after">.*?</a></div>', '', t, count=1, flags=re.S)
+assert k == 1 and 'Read before the Briefing' not in t
+bd.write_text(t)
+
+# ---------- articles: the mockup note links to the Pulsant interview it refers to ----------
+ap = OUT / 'article.html'
+t = ap.read_text()
+old = "text goes here, laid out like the Pulsant interview.</p>"
+assert old in t
+t = t.replace(old, 'text goes here, laid out like the <a href="article.html?s=pulsant">Pulsant interview</a>.</p>')
+ap.write_text(t)
+
+# ---------- the small red Mobile Europe square replaces every "ME" mark (Independent Research and elsewhere) ----------
+SQ_ = '<span class="mh-sq" aria-hidden="true"><b>MOBILE</b><b>EUROPE</b></span>'
+for name, old, new in [
+    ('index.html', '<div class="res-word"><i>ME</i>Independent Research</div>', '<div class="res-word">' + SQ_ + 'Independent Research</div>'),
+    ('white-papers.html', '<a class="nc-res" href="research.html"><i>ME</i>', '<a class="nc-res" href="research.html">' + SQ_),
+    ('editorial-board.html', '<img src="../brand/me-mark.png" alt="ME" width="400" height="400">', SQ_.replace('aria-hidden="true"', 'role="img" aria-label="Mobile Europe"')),
+]:
+    f = OUT / name
+    s = f.read_text()
+    assert old in s, name
+    f.write_text(s.replace(old, new))
+for f in OUT.glob('*.html'):
+    assert '<i>ME</i>' not in f.read_text() and 'me-mark.png' not in f.read_text(), f.name
+
 # ---------- mockup bar: D4 in the version switch ----------
 js = JS.read_text()
 js = js.replace('<option value="me-redesign-d3">D3</option></select>', '<option value="me-redesign-d3">D3</option><option value="me-redesign-d4">D4</option></select>', 1)
 js = js.replace('(?:-d2[a-g]|-d3)?', '(?:-d2[a-g]|-d3|-d4)?', 1)
 js = js.replace("/(d2[defg]|d3)$/", "/(d2[defg]|d3|d4)$/", 1)
+# odometer helper for rolling numbers (countdown and homepage day counts)
+ODO = """
+// Rolling numbers: each digit is a strip 0-9 (three times over) that slides up and stops on its digit, like an odometer
+window.meOdoRoll = function (el, v, pad, delay) {
+  const s = String(v).padStart(pad || 1, '0');
+  el.classList.add('odo'); el.setAttribute('aria-label', s);
+  el.innerHTML = [...s].map(() => '<span class="odo-d" aria-hidden="true"><span class="odo-s">' + Array.from({ length: 30 }, (_, i) => '<span>' + (i % 10) + '</span>').join('') + '</span></span>').join('');
+  const strips = el.querySelectorAll('.odo-s'); el.offsetHeight;
+  strips.forEach((st, i) => { st.style.transitionDelay = ((delay || 0) + i * .08) + 's'; st.style.transform = 'translateY(-' + (20 + +s[i]) + 'em)'; });
+};
+"""
+js = ODO + js
+# countdown (Days / Hrs / Min): each number counts quickly down into place the first time the countdown comes into view
+old_tick = """    document.querySelectorAll('[data-cd]').forEach(el => {
+      el.innerHTML = [[d, 'Days'], [h, 'Hrs'], [m, 'Min']].map(([v, l]) => `<div><b>${String(v).padStart(2, '0')}</b><small>${l}</small></div>`).join('');
+    });
+  }
+  tick(); setInterval(tick, 30000);"""
+assert old_tick in js
+js = js.replace(old_tick, """    document.querySelectorAll('[data-cd]').forEach(el => {
+      if (el.dataset.rolling) return;
+      el.innerHTML = [[d, 'Days'], [h, 'Hrs'], [m, 'Min']].map(([v, l]) => `<div><b data-v="${v}">${String(v).padStart(2, '0')}</b><small>${l}</small></div>`).join('');
+    });
+  }
+  tick(); setInterval(tick, 30000);
+  // roll into place on view: each digit spins up like an odometer and lands on the real number
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; io.unobserve(x.target); const el = x.target; el.dataset.rolling = 1;
+      el.querySelectorAll('b').forEach((b, i) => window.meOdoRoll(b, +b.dataset.v, 2, i * .15));
+      setTimeout(() => { delete el.dataset.rolling; tick(); }, 2200); }), { threshold: .5 });
+    document.querySelectorAll('[data-cd]').forEach(el => io.observe(el));
+  }""")
+js = js.replace('aria-label="Mobile Europe home" tabindex="-1">ME</a>', 'aria-label="Mobile Europe home" tabindex="-1"><span class="mh-sq" aria-hidden="true"><b>MOBILE</b><b>EUROPE</b></span></a>', 1)
+assert 'tabindex="-1">ME</a>' not in js
 # sticky bar and footer: the small red Mobile Europe square instead of the ME mark / wide logo
 SQ = '<span class="mh-sq" aria-hidden="true"><b>MOBILE</b><b>EUROPE</b></span>'
 js = js.replace('<img src="../brand/me-mark.png" alt="" width="400" height="400">', SQ, 1)
@@ -225,6 +316,76 @@ CSS = """
 .d4.t-security .ev-head{background:#919aa2!important;box-shadow:0 0 0 100vmax #919aa2!important}
 .d4 .sn.brief[class*=" t-"] :is(.sn-count,.sn-tag){background:var(--tc);color:#0b1022}
 .d4 .sn.brief[class*=" t-"] .sn-evbox .sn-ev{color:var(--tc)}
+.d4 .cv-minds-hd .kicker{font-weight:700}
+/* Briefing heading a bit smaller (15 Dec) */
+.d4 .mh-logo.mh-built .mh-sq{width:36px;height:36px;font-size:8.1px;padding:0 0 3px 4px}
+.d4 .mh-logo img.mh-word{display:block;width:auto;height:26px}
+@media (max-width:760px){.d4 .mh-logo.mh-built .mh-sq{width:28px;height:28px;font-size:6.3px;padding:0 0 3px 3px}.d4 .mh-logo img.mh-word{height:19px}}
+/* speakers still to be confirmed: no empty circle, just the line of text */
+.d4 .spk2.tbc .ph{display:none}
+.d4 [data-cd] b{font-variant-numeric:tabular-nums}
+/* rolling numbers (odometer) */
+.d4 .odo{display:inline-flex;vertical-align:top;line-height:1}
+.d4 .odo-d{display:inline-block;height:1em;overflow:hidden;line-height:1}
+.d4 .odo-s{display:flex;flex-direction:column;transform:translateY(0);transition:transform 1.5s cubic-bezier(.15,.75,.25,1)}
+.d4 .odo-s span{display:block;height:1em;line-height:1;text-align:center}
+.d4 .count b.odo{display:flex;justify-content:center}
+/* Trending today: square box, top edge touching the black line under the nav */
+.d4.cv2 .cv-also{top:0;border-radius:0}
+.d4.cv2 .cv-also{padding-bottom:48px;-webkit-mask-image:linear-gradient(#000 calc(100% - 90px),transparent);mask-image:linear-gradient(#000 calc(100% - 90px),transparent)}
+/* article mockup note: link to the Pulsant interview */
+.d4 .ac-note a{color:var(--me);text-decoration:underline;text-underline-offset:2px}
+/* the red square wherever "ME" used to be */
+.d4 .res-word .mh-sq{width:30px;height:30px;font-size:6.8px;padding:0 0 3px 3px;letter-spacing:0}
+.d4 .nc-band .nc-res .mh-sq{width:30px;height:30px;font-size:6.8px;padding:0 0 3px 3px}
+.d4 .eb-lockup .mh-sq{width:64px;height:64px;font-size:14.5px;padding:0 0 6px 6px;letter-spacing:0}
+.d4 .nav .nav-me{background:none}
+.d4 .nav .nav-me .mh-sq{width:30px;height:30px;font-size:6.8px;padding:0 0 3px 3px}
+/* Independent Research page: serif intro like The Briefing page; no red text anywhere on the page */
+.d4[data-page="res"] .r-introrow p{font:400 22px/1.45 var(--slab);max-width:820px}
+@media (max-width:760px){.d4[data-page="res"] .r-introrow p{font-size:19px}}
+.d4[data-page="res"] .r-introrow p em{color:inherit;font-style:normal;font-weight:700}
+.d4[data-page="res"] :is(.rl-card .kick,.res-item .cta,.an a,.an a:hover){color:var(--ink)!important}
+.d4[data-page="res"] .an a:hover{text-decoration:underline}
+/* Homepage Briefing panel (rough of 15 Dec): topic colour --tc, text on it --tc-ink (black for light topic shades) */
+.d4 .mh-row{align-items:center}
+.d4 .mh-row h2.mh-sub{display:flex;align-items:center;gap:0;padding-left:0;border-left:0;font:700 22px/1 var(--body);letter-spacing:.06em;text-transform:uppercase}
+.d4 .mh-sub > span{padding:0 16px;border-left:1.5px solid var(--ink)}
+.d4 .mh-sub > span:empty{display:none}
+.d4 .sn.sn2{--tc:var(--brief-pink);--tc-ink:#fff;position:relative;display:grid;grid-template-columns:168px 1fr;gap:26px;padding:34px 26px 26px 30px;min-height:0;border-radius:16px 0 16px 16px;color:#fff;text-decoration:none;background:linear-gradient(90deg,var(--tc) 0,var(--brief-navy) 34%) !important}
+.d4 .sn.sn2.t-security{--tc:#919aa2}
+.d4 .sn2-days{position:absolute;top:14px;right:22px;font:700 12px/1 var(--body);letter-spacing:.1em;text-transform:uppercase}
+.d4 .sn2-topic{padding-right:10px;margin-right:10px;border-right:1.5px solid rgba(255,255,255,.6)}
+.d4 .sn2-d{font-weight:inherit;font-variant-numeric:tabular-nums}
+.d4 .sn2 .sn-lead{aspect-ratio:auto;min-height:150px;align-self:stretch;border-radius:12px;overflow:hidden}
+.d4 .sn2 .sn-lead img{position:absolute;inset:0}
+.d4 .sn2 .sn-new{top:auto;bottom:0;left:0;border-radius:0 8px 0 0;padding:7px 12px 6px;font-size:12px}
+.d4 .sn2-body{display:flex;flex-direction:column;min-width:0}
+.d4 .sn2-tag{font:700 11px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--tc);margin-bottom:6px}
+.d4 .sn2-name{font:700 33px/1.05 var(--body);letter-spacing:-.01em}
+.d4 .sn2-name span{display:block}
+.d4 .sn2-role{font:500 17px/1.3 var(--body);color:#e3e1f4;margin:10px 0 18px}
+.d4 .sn2-loz{margin-top:auto;background:var(--tc);color:var(--tc-ink);border-radius:10px 0 10px 10px;padding:11px 16px 10px}
+.d4 .sn2-evt{font:700 17px/1.2 var(--body)}
+.d4 .sn2-when{display:block;margin-top:5px;font:700 11.5px/1.2 var(--body);letter-spacing:.06em;text-transform:uppercase}
+.d4 .sn2:hover .sn2-name span:last-child,.d4 .sn2:hover .sn2-name span:first-child{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+/* card lifts slightly on rollover */
+.d4 .sn.sn2{transition:transform .2s ease,box-shadow .2s ease}
+.d4 .sn-grid{padding:8px 0 22px;margin-top:12px;margin-bottom:-22px}
+.d4 .sn.sn2:hover,.d4 .sn.sn2:focus-visible{transform:translateY(-5px);box-shadow:0 12px 26px rgba(14,17,64,.28)}
+@media (prefers-reduced-motion:reduce){.d4 .sn.sn2{transition:none}.d4 .sn.sn2:hover{transform:none}}
+@media (max-width:760px){
+  .d4 .mh-row h2.mh-sub{font-size:15px;flex-basis:100%}
+  .d4 .mh-sub > span:first-child{padding-left:0;border-left:0}
+  .d4 .mh-sub > span{white-space:nowrap;padding:0 12px}
+  .d4 .mh-sub > span:first-child{padding-left:0}
+  .d4 .mh-name{white-space:nowrap;font-size:24px}
+  .d4 .sn.sn2{grid-template-columns:100px 1fr;gap:14px;padding:30px 14px 14px}
+  .d4 .sn2-name{font-size:22px}
+  .d4 .sn2-role{font-size:14px;margin:6px 0 12px}
+  .d4 .sn2-evt{font-size:15px}
+  .d4 .sn2 .sn-new{font-size:10px;padding:5px 8px 4px}
+}
 /* Homepage: holding slide for the next Briefing (before speakers are announced) - spans the visible width */
 .d4 .sn-grid > .sn-hold{grid-column:span 2;display:flex;align-items:center;padding:34px 40px;min-height:250px}
 @media (max-width:1100px){.d4 .sn-grid > .sn-hold{grid-column:span 1;padding:24px}}

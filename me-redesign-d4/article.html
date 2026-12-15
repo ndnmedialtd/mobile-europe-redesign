@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Data centres must look beyond the ‘bragawatts’ race, says Pulsant CEO – Mobile Europe D4 mockup</title>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto+Condensed:wght@400;500;600;700;900&family=Roboto:wght@300;400;500;600;700;800&family=Roboto+Slab:wght@400;500;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=d4a4">
+<link rel="stylesheet" href="styles.css?v=d4a21">
 <style>
 /* D2A: animate between pages (Chrome, Edge, Safari 18.2+; other browsers just load the page) */
 @view-transition{navigation:auto}
@@ -144,7 +144,7 @@
 </main>
 
 <div id="site-footer"></div>
-<script src="shared.js?v=d4a4"></script>
+<script src="shared.js?v=d4a21"></script>
 <script>
 (function () {
   document.getElementById('cv-menu').addEventListener('click', () => document.querySelector('.mast .burger').click());
@@ -267,7 +267,7 @@
     if (s.cap) { if (!cap) { cap = document.createElement('p'); cap.className = 'ac-cap'; hero.append(cap); } cap.textContent = s.cap; } else if (cap) cap.remove();
     lay.querySelector('.art-tags').innerHTML = pul ? P.tags : `<a href="${s.tab}">${SEC[s.tab]}</a><a href="${labHref}">${esc(lab)}</a>`;
     lay.querySelector('.standfirst').innerHTML = pul ? P.stand : esc(s.stand);
-    lay.querySelector('.art-body').innerHTML = pul ? P.body : `<p class="ac-note">Mockup: the full ${g ? 'guest article' : 'story'} text goes here, laid out like the Pulsant interview.</p>`;
+    lay.querySelector('.art-body').innerHTML = pul ? P.body : `<p class="ac-note">Mockup: the full ${g ? 'guest article' : 'story'} text goes here, laid out like the <a href="article.html?s=pulsant">Pulsant interview</a>.</p>`;
     const read = pul ? '4 min read' : g ? '5 min read' : '2 min read', by = lay.querySelector('.byline');
     by.innerHTML = (g ? `<img src="${U + g.img}" alt=""><div><b>By <a href="#">${esc(g.name)}</a></b><span>${esc(g.role)}</span><span>${long(s.date)} · ${read}</span></div>`
                       : `<div><span>${long(s.date)} · ${read}</span></div>`) + SHARE;

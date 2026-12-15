@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mobile Europe – D4A homepage mockup</title>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto+Condensed:wght@400;500;600;700;900&family=Roboto:wght@300;400;500;600;700;800&family=Roboto+Slab:wght@400;500;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=d4aa4">
+<link rel="stylesheet" href="styles.css?v=d4aa21">
 <style>
 /* D2A: animate between pages (Chrome, Edge, Safari 18.2+; other browsers just load the page) */
 @view-transition{navigation:auto}
@@ -70,7 +70,7 @@
   <!-- Speaking next: lead speaker per event, tap a face to swap -->
   <section class="cv-minds">
     <div class="cv-minds-hd">
-      <div><span class="kicker">Bringing the best minds together in the telco space</span><div class="mh-row"><a class="mh-logo mh-built" href="the-briefing.html" aria-label="The Briefing from Mobile Europe"><span class="mh-sq" aria-hidden="true"><b>MOBILE</b><b>EUROPE</b></span><span class="mh-name">The Briefing</span></a><h2>Speaking next</h2></div></div>
+      <div><span class="kicker">Bringing the best minds together in the telco space</span><div class="mh-row"><a class="mh-logo mh-built" href="the-briefing.html" aria-label="The Briefing from Mobile Europe"><span class="mh-sq" aria-hidden="true"><b>MOBILE</b><b>EUROPE</b></span><img class="mh-word" src="../brand/the-briefing-wordmark.png" alt="The Briefing" width="1290" height="136"></a><h2 class="mh-sub"><span>Speaking next</span></h2></div></div>
       <div class="sn-nav"><button type="button" class="sn-prev" aria-label="Previous speakers">‹</button><button type="button" class="sn-next" aria-label="Next speakers">›</button></div>
     </div>
     <div class="sn-grid" id="sn-grid"></div>
@@ -143,7 +143,7 @@
 <section class="res-band has-anno">
   <div class="wrap">
     <div class="hd">
-      <div class="res-word"><i>ME</i>Independent Research</div>
+      <div class="res-word"><span class="mh-sq" aria-hidden="true"><b>MOBILE</b><b>EUROPE</b></span>Independent Research</div>
       <a class="btn" style="background:var(--res)" href="research.html">All reports</a>
     </div>
     <div class="res-grid">
@@ -187,7 +187,7 @@
 </main>
 
 <div id="site-footer"></div>
-<script src="shared.js?v=d4aa4"></script>
+<script src="shared.js?v=d4aa21"></script>
 <script>
 // Cover page: rotate cover stories; reuse the site menu and search
 (function () {
@@ -243,17 +243,25 @@
         <div class="sn-hold-row"><a class="btn white" href="${nb.href}">${nb.cta}</a><span class="sn-hold-days"><b>${days}</b> days to go</span>${nb.sponsor ? `<span class="sn-hold-sp">Sponsored by <b>${nb.sponsor}</b></span>` : ''}</div>
       </div>
     </article>`;
-  document.getElementById('sn-grid').innerHTML = HOLD + SP.map(([e, n, r, o, img, bio, tag]) => { const ev = EV[e]; return `
-    <article class="sn ${ev.cls}">
-      <div class="sn-lead"><img src="${U + img}" alt="${n}" loading="lazy">${isNew(n) ? '<span class="sn-new">New</span>' : ''}<span class="sn-count">${count(ev.date)}</span></div>
-      <div class="sn-body">
-        <h3 class="sn-name">${n}${tag ? ` <i class="sn-tag">${tag}</i>` : ''}</h3>
-        <p class="sn-role">${r}, <em>${o}</em></p>
-        <p class="sn-bio">${bio}</p>
-        <div class="sn-evbox"><small class="sn-ev">${ev.name} · ${ev.when}</small><p class="sn-evt">${ev.title}</p></div>
-        <a class="btn white" href="${ev.href}">${ev.cta}</a>
+  document.getElementById('sn-grid').innerHTML = HOLD + SP.map(([e, n, r, o, img, bio, tag]) => { const ev = EV[e];
+    const d = Math.max(0, Math.floor((new Date(ev.date + 'T09:30:00Z') - new Date()) / 864e5));  // whole days, same as the event countdown
+    const sp = n.indexOf(' '), first = sp > 0 ? n.slice(0, sp) : n, rest = sp > 0 ? n.slice(sp + 1) : '';
+    return `
+    <a class="sn sn2 ${ev.cls}" href="${ev.href}">
+      <span class="sn2-days">${ev.topic ? `<span class="sn2-topic">${ev.topic}</span>` : ''}${d === 0 ? 'Today' : `<b class="sn2-d" data-d="${d}">${d}</b> ${d === 1 ? 'day' : 'days'}`}</span>
+      <div class="sn-lead"><img src="${U + img}" alt="" loading="lazy">${isNew(n) ? '<span class="sn-new">New</span>' : ''}</div>
+      <div class="sn2-body">
+        <h3 class="sn2-name"><span>${first}</span> <span>${rest}</span></h3>
+        <p class="sn2-role">${r}, ${o}</p>
+        <div class="sn2-loz"><p class="sn2-evt">${ev.title}</p><small class="sn2-when">${ev.name} • ${ev.when.replace(/ · /g, ' • ')}</small></div>
       </div>
-    </article>`; }).join('');
+    </a>`; }).join('');
+  // days to go: worked out from the event date on every visit; the digits roll into place when the card comes into view
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const run = el => window.meOdoRoll(el, +el.dataset.d, 1, .1);
+    const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { io.unobserve(x.target); run(x.target); } }), { threshold: .6 });
+    document.querySelectorAll('#sn-grid .sn2-d').forEach(el => io.observe(el));
+  }
 })();
 </script>
 <script>

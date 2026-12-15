@@ -1,3 +1,12 @@
+
+// Rolling numbers: each digit is a strip 0-9 (three times over) that slides up and stops on its digit, like an odometer
+window.meOdoRoll = function (el, v, pad, delay) {
+  const s = String(v).padStart(pad || 1, '0');
+  el.classList.add('odo'); el.setAttribute('aria-label', s);
+  el.innerHTML = [...s].map(() => '<span class="odo-d" aria-hidden="true"><span class="odo-s">' + Array.from({ length: 30 }, (_, i) => '<span>' + (i % 10) + '</span>').join('') + '</span></span>').join('');
+  const strips = el.querySelectorAll('.odo-s'); el.offsetHeight;
+  strips.forEach((st, i) => { st.style.transitionDelay = ((delay || 0) + i * .08) + 's'; st.style.transform = 'translateY(-' + (20 + +s[i]) + 'em)'; });
+};
 // ---- Demo member (mockup login: test / test). Stored in this browser only. ----
 window.ME_MEMBER = (function () {
   const KEY = 'me-member';
@@ -88,7 +97,7 @@ window.PIN = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><p
     <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><span></span><span></span><span></span></button>
   </div></div>
   ${isBrief ? '' : `<div class="nav"><div class="wrap">
-    <a class="nav-me" href="index.html" aria-label="Mobile Europe home" tabindex="-1">ME</a>
+    <a class="nav-me" href="index.html" aria-label="Mobile Europe home" tabindex="-1"><span class="mh-sq" aria-hidden="true"><b>MOBILE</b><b>EUROPE</b></span></a>
     <button class="nav-search" id="search-toggle" aria-label="Search" aria-expanded="false" aria-controls="search-panel">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
     </button>
@@ -257,10 +266,18 @@ window.PIN = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><p
     const h = Math.floor(s / 3600); s %= 3600;
     const m = Math.floor(s / 60);
     document.querySelectorAll('[data-cd]').forEach(el => {
-      el.innerHTML = [[d, 'Days'], [h, 'Hrs'], [m, 'Min']].map(([v, l]) => `<div><b>${String(v).padStart(2, '0')}</b><small>${l}</small></div>`).join('');
+      if (el.dataset.rolling) return;
+      el.innerHTML = [[d, 'Days'], [h, 'Hrs'], [m, 'Min']].map(([v, l]) => `<div><b data-v="${v}">${String(v).padStart(2, '0')}</b><small>${l}</small></div>`).join('');
     });
   }
   tick(); setInterval(tick, 30000);
+  // roll into place on view: each digit spins up like an odometer and lands on the real number
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; io.unobserve(x.target); const el = x.target; el.dataset.rolling = 1;
+      el.querySelectorAll('b').forEach((b, i) => window.meOdoRoll(b, +b.dataset.v, 2, i * .15));
+      setTimeout(() => { delete el.dataset.rolling; tick(); }, 2200); }), { threshold: .5 });
+    document.querySelectorAll('[data-cd]').forEach(el => io.observe(el));
+  }
 })();
 
 // Add pin icons to elements marked data-pin
