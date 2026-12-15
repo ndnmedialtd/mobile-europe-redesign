@@ -138,7 +138,7 @@ def apply(root, out):
     prev = t
     prev = prev.replace('<a class="on" href="the-briefing.html">Upcoming Briefings</a><a href="briefing-previous.html">Previous briefings</a>',
                         '<a href="the-briefing.html">Upcoming Briefings</a><a class="on" href="briefing-previous.html" aria-current="page">Previous briefings</a>')
-    prev = re.sub(r'<title>[^<]*</title>', '<title>Previous Briefings – Mobile Europe D3 mockup</title>', prev)
+    prev = re.sub(r'<title>[^<]*</title>', '<title>Previous Briefings – Mobile Europe D2G mockup</title>', prev)
     s0 = prev.index('<section class="bl-top">')
     s1 = prev.index('<div id="site-footer"></div>')
     past = [card(href=h, topic=tp, title=ti, day=dd, month=mo, year=y, logos=lg, sp_label=sl, ext=h.startswith('http'),

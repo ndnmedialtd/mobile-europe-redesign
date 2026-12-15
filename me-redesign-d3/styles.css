@@ -2521,16 +2521,161 @@ body[data-page="brief"] .bl-intro{font-size:22px;line-height:1.45;max-width:820p
 /* the section's own icon, in black, just right of the broadcast icon */
 .d2g .me-ico.me-sec{left:36cqw;color:var(--ink)}
 @container (max-width:100px){.d2g .me-ico.me-sec{left:43cqw}}
-/* broadcast icon: the waves radiate out from the dot, inner then outer, on a slow loop;
-   a dark red copy of the waves stays behind them all the time, so the icon keeps its shape */
-.d2g .me-ico .ghost{stroke:#8e0a27}
-.d2g .cv-me .me-ico .w1,.d2g .cv-me .me-ico .w2{transform-origin:12px 12px;animation:meWave 2.4s ease-out infinite}
-.d2g .cv-me .me-ico .w2{animation-delay:.35s}
-@keyframes meWave{0%{opacity:0;transform:scale(.7)}25%{opacity:1;transform:scale(1)}60%{opacity:1;transform:scale(1.04)}100%{opacity:0;transform:scale(1.12)}}
-@media (prefers-reduced-motion:reduce){.d2g .cv-me .me-ico .w1,.d2g .cv-me .me-ico .w2{animation:none}}
 /* The Briefing page: the logo's bottom edge lines up with the baseline of THE BRIEFING (logo a little bigger, title moved right to keep the gap) */
-@media (min-width:1101px){.d2g[data-page="brief"] .cv-me.me-built{width:135px!important;height:135px!important;margin-bottom:-85px!important}.d2g[data-page="brief"] .fband .wrap{padding-left:179px!important}}
-@media (max-width:1100px) and (min-width:761px){.d2g[data-page="brief"]{--bme:min(130px,calc(75px + 5vw))}.d2g[data-page="brief"] .cv-me.me-built{width:var(--bme)!important;height:var(--bme)!important;margin-bottom:calc(50px - var(--bme))!important}.d2g[data-page="brief"] .fband .wrap{padding-left:calc(var(--bme) + 44px)!important}}
+@media (min-width:1101px){.d2g[data-page="brief"] .cv-me.me-built{width:155px!important;height:155px!important;margin-bottom:-105px!important}.d2g[data-page="brief"] .fband .wrap{padding-left:199px!important}}
+@media (max-width:1100px) and (min-width:761px){.d2g[data-page="brief"]{--bme:min(150px,calc(87px + 5.75vw))}.d2g[data-page="brief"] .cv-me.me-built{width:var(--bme)!important;height:var(--bme)!important;margin-bottom:calc(50px - var(--bme))!important}.d2g[data-page="brief"] .fband .wrap{padding-left:calc(var(--bme) + 44px)!important}}
+/* the big logo (homepage and Independent Research) a bit bigger: 150 -> 170 on desktop, title moved right to keep the gap */
+@media (min-width:1280px){.d2g[data-page="home"] .cv-me.me-built{width:170px!important;height:170px!important;margin-bottom:-102px!important}}
+@media (min-width:761px) and (max-width:1279px){.d2g[data-page="home"] .cv-me.me-built{width:158px!important;height:158px!important;margin-bottom:-102px!important}}
+@media (max-width:760px){.d2g[data-page="home"] .cv-me.me-built{width:96px!important;height:96px!important;margin-bottom:-54px!important}}
+@media (min-width:1101px){.d2g[data-page="res"] .cv-me.me-built{width:170px!important;height:170px!important;margin-bottom:-120px!important}.d2g[data-page="res"] .fband .wrap{padding-left:214px!important}}
+@media (max-width:1100px) and (min-width:761px){.d2g[data-page="res"] .cv-me.me-built{width:138px!important;height:138px!important;margin-bottom:-88px!important}.d2g[data-page="res"] .fband .wrap{padding-left:182px!important}}
+@media (max-width:760px){.d2g[data-page="res"] .cv-me.me-built{width:82px!important;height:82px!important;margin-bottom:-54px!important}}
+
+/* topic colours (from the live Briefing banners; Security is the live site's blue-grey #939AA1) */
+.d2g .t-ai{--tc:#d4006e;--tc2:#9d0052}
+.d2g .t-security{--tc:#939aa1;--tc2:#6b727a}
+.d2g .t-5g{--tc:#5a8a2a;--tc2:#3f6420}
+.d2g .t-cloud{--tc:#1e8fc4;--tc2:#136a93}
+.d2g .t-telco-to-techco{--tc:#d96d14;--tc2:#a24f0b}
+.d2g .t-automation{--tc:#6b3fc4;--tc2:#4a2a8c}
+.d2g .bl-next[class*="t-"]{background:linear-gradient(120deg,var(--tc),var(--tc2))}
+.d2g .nb-card[class*="t-"] .top,.d2g .mm-next[class*="t-"]{background:linear-gradient(135deg,var(--tc),var(--tc2))}
+/* event colour is for backgrounds only: text stays black/grey (user: colour text is confusing) */
+.d2g .mm-next[class*="t-"] .btn{color:var(--ink)}
+/* main card: countdown up in the top-right, beside the date, so no empty row under the intro */
+@media (min-width:761px){
+  .d2g .bl-next .in{position:relative}
+  .d2g .bl-next .acts{position:absolute;right:38px;top:58px;margin:0}
+  .d2g .bl-next h1{max-width:calc(100% - 230px)}
+}
+/* ---- D3 Briefing cards ---- */
+.d2g .bl-next{display:block;color:#fff;text-decoration:none;border-radius:22px 0 22px 22px!important;transition:transform .2s,box-shadow .2s}
+.d2g .bl-next:hover{transform:scale(1.012);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.d2g .bl-next .acts{justify-content:flex-end;margin-top:6px}
+.d2g .bl-next .sp{padding:18px 38px;gap:20px;font-size:11.5px}
+.d2g .bl-next .sp img{height:46px}
+.d2g .bx-list{display:grid;gap:18px;margin-top:22px}
+.d2g .bx-list.two{grid-template-columns:1fr 1fr}
+.d2g .bx{display:grid;grid-template-columns:180px 1fr auto;background:#fff;color:var(--ink);text-decoration:none;border:1.5px solid #dcdcd8;border-radius:24px 0 24px 24px;overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s}
+.d2g .bx[hidden]{display:none}
+.d2g .bx:hover{transform:scale(1.012);box-shadow:0 12px 30px rgba(14,17,64,.16);border-color:#c9c9c4}
+.d2g .bx-d{background:#d9dade;color:#3d3e45;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 10px;font-family:var(--slab);line-height:1}
+.d2g .bx-d b{font-size:64px;font-weight:400;letter-spacing:-.02em}
+.d2g .bx-d em{font-style:normal;font-size:30px;margin-top:6px}
+.d2g .bx-d i{font-style:normal;font-size:28px;margin-top:8px}
+.d2g .bx.past .bx-d b{font-size:50px}
+.d2g .bx.past .bx-d em{font-size:24px}
+.d2g .bx.past .bx-d i{font-size:22px}
+.d2g .bx-b{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:24px 30px;min-width:0}
+.d2g .bx-k{font:400 17px/1 var(--slab);text-transform:uppercase;letter-spacing:.02em;color:var(--ink)}
+.d2g .bx-k strong{font-weight:800}
+.d2g .bx-k .bx-sep{margin:0 7px;opacity:.8}
+.d2g .bx-days{font:700 11px/1 var(--body);letter-spacing:.12em;color:#6b6b70;margin-left:12px}
+.d2g .bx-days:empty{display:none}
+.d2g .bx-t{font:800 30px/1.1 var(--body);letter-spacing:-.015em}
+.d2g .bx-s{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.d2g .bx-s small{font:600 11px var(--body);letter-spacing:.12em;text-transform:uppercase;color:#6b6b70}
+.d2g .bx-logos{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.d2g .bx-logos img{height:40px;width:auto;max-width:180px;object-fit:contain}
+.d2g .bx .go{align-self:center;margin:0 26px;width:44px;height:44px;border-radius:50%;border:1.5px solid #dcdcd8;display:grid;place-items:center;font-size:18px;transition:background .2s,color .2s,border-color .2s}
+.d2g .bx:hover .go{background:var(--ink);border-color:var(--ink);color:#fff}
+.d2g .bx.tif{background:var(--brief-navy);color:#fff;border-color:var(--brief-navy)}
+.d2g .bx.tif .bx-d{background:#f2c200;color:#15161c}
+.d2g .bx.tif .bx-k{color:#fff}
+.d2g .bx.tif .bx-days{color:rgba(255,255,255,.7)}
+.d2g .bx.tif .go{border-color:rgba(255,255,255,.35)}
+.d2g .bx-list.two .bx{grid-template-columns:150px 1fr}
+.d2g .bx-list.two .go{display:none}
+.d2g .bx-list.two .bx-t{font-size:23px}
+.d2g .bx-list.two .bx-b{padding:22px 24px}
+.d2g .bx-list.two .bx-logos img{height:34px;max-width:150px}
+.d2g .bx-none{margin-top:20px;color:var(--muted)}
+.d2g .bx-none a{color:var(--ink);text-decoration:underline}
+@media (max-width:1000px){.d2g .bx-list.two{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .d2g .bx,.d2g .bx-list.two .bx{grid-template-columns:96px 1fr;border-radius:18px 0 18px 18px}
+  .d2g .bx .go{display:none}
+  .d2g .bx-d{padding:14px 6px}
+  .d2g .bx-d b{font-size:40px}
+  .d2g .bx-d em,.d2g .bx.past .bx-d em{font-size:17px}
+  .d2g .bx-d i{font-size:16px}
+  .d2g .bx-b,.d2g .bx-list.two .bx-b{padding:16px 16px 18px;gap:8px}
+  .d2g .bx-k{font-size:13px}
+  .d2g .bx-days{display:block;margin:6px 0 0}
+  .d2g .bx-t,.d2g .bx-list.two .bx-t{font-size:19px}
+  .d2g .bx-logos{gap:16px}
+  .d2g .bx-logos img,.d2g .bx-list.two .bx-logos img{height:28px;max-width:120px}
+  .d2g .bl-next{border-radius:16px 0 16px 16px!important}
+  .d2g .bl-next .sp{padding:14px 24px}
+  .d2g .bl-next .sp img{height:36px}
+}
+
+/* 4 Feb Briefing page: event colour (Security #939AA1) on the top band only; text black/grey; buttons follow the Buttons switch */
+.d2g.t-security .ev-head{background:#939aa1;box-shadow:0 0 0 100vmax #939aa1}
+.d2g[data-page="brief-event"] :is(.ag-time b,.spk2 b){color:var(--ink)!important}
+
+/* ---- D3 report download page ---- */
+.d2g .rpt-band{background:linear-gradient(120deg,#0d0f2b,#1b1f4d)}
+.d2g .rpt-band :is(h1,p,.wpd-back,.wpd-kick){color:#fff!important}
+.d2g .rpt-band .wpd-kick{color:#fff;opacity:.85;letter-spacing:.14em}
+.d2g .rpt-cover img{aspect-ratio:1024/724;object-fit:cover;width:100%;height:auto;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.d2g .rpt-author{display:flex;align-items:center;gap:10px}
+.d2g .rpt-author img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.d2g .rpt-facts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0 18px}
+.d2g .rpt-stat{border-top:4px solid var(--res);background:#f4f4f1;padding:18px 20px}
+.d2g .rpt-stat b{display:block;font:800 44px/1 var(--body);color:var(--res);letter-spacing:-.02em}
+.d2g .rpt-stat span{display:block;margin-top:8px;font-size:15px;line-height:1.45}
+.d2g .rpt-quote{margin:6px 0 26px;padding:6px 0 6px 22px;border-left:4px solid var(--res)}
+.d2g .rpt-quote p{font:600 21px/1.4 var(--slab)}
+.d2g .rpt-quote cite{display:block;margin-top:10px;font:600 12px var(--body);letter-spacing:.04em;color:var(--muted);font-style:normal}
+.d2g .rpt-grid .cover-p img{aspect-ratio:1024/724;object-fit:cover}
+.d2g .rpt-btn{background:var(--res)!important;color:#fff!important;border-color:var(--res)!important}
+@media (max-width:760px){.d2g .rpt-facts{grid-template-columns:1fr}.d2g .rpt-stat b{font-size:36px}.d2g .rpt-quote p{font-size:18px}}
+
+/* D2G report page and Briefing event page: small logo filling the header bar (as on other inner pages),
+   slim section bar with the section name ranged left under the logo */
+.d2g:not(.d3):is(.rpt-page,[data-page="brief-event"])[data-page] .cv-me.me-built{width:68px!important;height:68px!important;align-self:flex-start!important;margin-bottom:0!important}
+@media (max-width:760px){.d2g:not(.d3):is(.rpt-page,[data-page="brief-event"])[data-page] .cv-me.me-built{width:56px!important;height:56px!important}}
+.d2g:not(.d3):is(.rpt-page,[data-page="brief-event"])[data-page] .fband .wrap{padding-left:20px!important}
+.d2g.rpt-page .fband .wrap{flex-wrap:nowrap;align-items:center;min-height:58px;padding-top:0!important;padding-bottom:0!important}
+.d2g.rpt-page.cv-sub[data-page] .fband.res .mark{width:auto;flex:none;padding:0 26px 0 0!important;margin:0!important;border-right:1px solid rgba(255,255,255,.3)!important}
+.d2g.rpt-page.cv-sub .fband.res .name{font:700 17px/1 var(--body)!important;letter-spacing:.3em!important;white-space:nowrap}
+.d2g.rpt-page .fband .wrap{gap:0!important}.d2g.rpt-page .fband nav{padding:0!important;margin:0 0 0 24px!important}
+.d2g.rpt-page .fband nav a{border:0!important;text-decoration:none!important;box-shadow:none!important}
+.d2g.rpt-page .fband nav a::after{display:none!important}
+@media (max-width:760px){.d2g.rpt-page.cv-sub .fband.res .name{font-size:12.5px!important;letter-spacing:.16em!important}.d2g.rpt-page .fband nav a{font-size:12px!important;padding:0!important;white-space:nowrap}.d2g.rpt-page.cv-sub[data-page] .fband.res .mark{padding-right:16px!important}.d2g.rpt-page .fband nav{margin-left:16px!important}}
+/* Briefing event page: no "All Briefings" link above the headline */
+.d2g:not(.d3)[data-page="brief-event"] .ev-head .back{display:none}
+
+/* D2G: download form at the top, to the right of the headline */
+/* wide screens: the form card hangs over the bottom of the blue band; the cover, facts and copy sit under the headline, left of it */
+@media (min-width:1001px){
+  .d2g .rpt-band{position:relative;z-index:3;padding-bottom:36px}
+  .d2g .rpt-band .wrap.rpt-top{position:relative}
+  .d2g .rpt-band .rpt-hl{max-width:calc(100% - 468px)!important}
+  .d2g .rpt-band .rpt-topform{position:absolute;top:0;right:20px;width:420px}
+  .d2g .wpd-layout.rpt-noside .wpd-main>:not(.wpd-more){max-width:calc(100% - 468px)}
+}
+.d2g .rpt-band .wrap.rpt-top>*{max-width:none!important;min-width:0}
+@media (max-width:1000px){.d2g .rpt-band .wrap.rpt-top{display:block!important}}
+.d2g .rpt-band .rpt-topform{color:var(--ink)}
+.d2g .rpt-band .rpt-topform :is(.wpd-form,.wpd-thanks){background:#fff;border-radius:16px;padding:24px 24px 20px;box-shadow:0 16px 40px rgba(0,0,0,.3);margin:0}
+.d2g .rpt-band .rpt-topform :is(p,h3){color:var(--ink)!important}
+@media (max-width:1000px){.d2g .rpt-band .rpt-topform{margin-top:24px}}
+.d2g .wpd-layout.rpt-noside{grid-template-columns:1fr!important}
+
+/* tab row scrolls sideways (overflow:auto) and clipped the top of the active tab's curved corner: give it headroom */
+@media (min-width:761px){.d2g.d2d:is([data-page="brief"],[data-page="brief-event"],[data-page="res"])[data-page] .cv-sections .wrap{height:42px!important;padding-top:4px!important}.d2g.d2d:is([data-page="brief"],[data-page="brief-event"],[data-page="res"])[data-page] .cv-sections{margin-top:-42px!important}}
+/* article hero: no date above the headline (it is under the tags further down) */
+.d2g .ac-head .cv-meta time{display:none!important}
+/* Research page latest-report card */
+.d2g .r-latest.rl-card{display:grid;background:#fff;color:var(--ink);text-decoration:none;margin-top:34px;padding:34px 40px;border-radius:24px 0 24px 24px;box-shadow:0 10px 34px rgba(14,17,64,.12);transition:box-shadow .2s,transform .2s}
+.d2g .r-latest.rl-card:hover{box-shadow:0 16px 44px rgba(14,17,64,.2)}
+.d2g .r-latest.rl-card:hover .cover{transform:rotate(0) translateY(-3px)}
+.d2g .r-latest.rl-card:hover h1{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.d2g .r-latest.rl-card .thanks{margin-top:20px}
+@media (max-width:760px){.d2g .r-latest.rl-card{padding:22px 20px;margin-top:22px}}
 
 
 /* ===================== D3 ===================== */
@@ -2552,111 +2697,6 @@ body[data-page="brief"] .bl-intro{font-size:22px;line-height:1.45;max-width:820p
 .d3 .ac-title{background:none!important;padding:0!important;line-height:1.2!important}
 .d3 .ac-title>span{background:#fff;padding:0 18px 7px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 @media (max-width:760px){.d3 .ac-title>span{padding:0 10px 5px}}
-/* tab row scrolls sideways (overflow:auto) and clipped the top of the active tab's curved corner: give it headroom */
-@media (min-width:761px){.d3.d2d:is([data-page="brief"],[data-page="brief-event"],[data-page="res"])[data-page] .cv-sections .wrap{height:42px!important;padding-top:4px!important}.d3.d2d:is([data-page="brief"],[data-page="brief-event"],[data-page="res"])[data-page] .cv-sections{margin-top:-42px!important}}
-/* article hero: no date above the headline (it is under the tags further down) */
-.d3 .ac-head .cv-meta time{display:none!important}
 /* headline bands: no top padding, so a line's band never paints over the descenders/underline of the line above */
 .d3.d2d.cv2 .cv-head b span{padding-top:0!important}
 .d3.d2d[data-page="brief"].cv-sub .fband.brief .name{font-size:clamp(40px,calc(13.3vw - 84px),76px)!important}
-
-/* topic colours (from the live Briefing banners; Security is the live site's blue-grey #939AA1) */
-.d3 .t-ai{--tc:#d4006e;--tc2:#9d0052}
-.d3 .t-security{--tc:#939aa1;--tc2:#6b727a}
-.d3 .t-5g{--tc:#5a8a2a;--tc2:#3f6420}
-.d3 .t-cloud{--tc:#1e8fc4;--tc2:#136a93}
-.d3 .t-telco-to-techco{--tc:#d96d14;--tc2:#a24f0b}
-.d3 .t-automation{--tc:#6b3fc4;--tc2:#4a2a8c}
-.d3 .bl-next[class*="t-"]{background:linear-gradient(120deg,var(--tc),var(--tc2))}
-.d3 .nb-card[class*="t-"] .top,.d3 .mm-next[class*="t-"]{background:linear-gradient(135deg,var(--tc),var(--tc2))}
-/* event colour is for backgrounds only: text stays black/grey (user: colour text is confusing) */
-.d3 .mm-next[class*="t-"] .btn{color:var(--ink)}
-/* main card: countdown up in the top-right, beside the date, so no empty row under the intro */
-@media (min-width:761px){
-  .d3 .bl-next .in{position:relative}
-  .d3 .bl-next .acts{position:absolute;right:38px;top:58px;margin:0}
-  .d3 .bl-next h1{max-width:calc(100% - 230px)}
-}
-/* ---- D3 Briefing cards ---- */
-.d3 .bl-next{display:block;color:#fff;text-decoration:none;border-radius:22px 0 22px 22px!important;transition:transform .2s,box-shadow .2s}
-.d3 .bl-next:hover{transform:scale(1.012);box-shadow:0 18px 40px rgba(0,0,0,.35)}
-.d3 .bl-next .acts{justify-content:flex-end;margin-top:6px}
-.d3 .bl-next .sp{padding:18px 38px;gap:20px;font-size:11.5px}
-.d3 .bl-next .sp img{height:46px}
-.d3 .bx-list{display:grid;gap:18px;margin-top:22px}
-.d3 .bx-list.two{grid-template-columns:1fr 1fr}
-.d3 .bx{display:grid;grid-template-columns:180px 1fr auto;background:#fff;color:var(--ink);text-decoration:none;border:1.5px solid #dcdcd8;border-radius:24px 0 24px 24px;overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s}
-.d3 .bx[hidden]{display:none}
-.d3 .bx:hover{transform:scale(1.012);box-shadow:0 12px 30px rgba(14,17,64,.16);border-color:#c9c9c4}
-.d3 .bx-d{background:#d9dade;color:#3d3e45;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 10px;font-family:var(--slab);line-height:1}
-.d3 .bx-d b{font-size:64px;font-weight:400;letter-spacing:-.02em}
-.d3 .bx-d em{font-style:normal;font-size:30px;margin-top:6px}
-.d3 .bx-d i{font-style:normal;font-size:28px;margin-top:8px}
-.d3 .bx.past .bx-d b{font-size:50px}
-.d3 .bx.past .bx-d em{font-size:24px}
-.d3 .bx.past .bx-d i{font-size:22px}
-.d3 .bx-b{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:24px 30px;min-width:0}
-.d3 .bx-k{font:400 17px/1 var(--slab);text-transform:uppercase;letter-spacing:.02em;color:var(--ink)}
-.d3 .bx-k strong{font-weight:800}
-.d3 .bx-k .bx-sep{margin:0 7px;opacity:.8}
-.d3 .bx-days{font:700 11px/1 var(--body);letter-spacing:.12em;color:#6b6b70;margin-left:12px}
-.d3 .bx-days:empty{display:none}
-.d3 .bx-t{font:800 30px/1.1 var(--body);letter-spacing:-.015em}
-.d3 .bx-s{display:flex;flex-direction:column;gap:8px;margin-top:6px}
-.d3 .bx-s small{font:600 11px var(--body);letter-spacing:.12em;text-transform:uppercase;color:#6b6b70}
-.d3 .bx-logos{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
-.d3 .bx-logos img{height:40px;width:auto;max-width:180px;object-fit:contain}
-.d3 .bx .go{align-self:center;margin:0 26px;width:44px;height:44px;border-radius:50%;border:1.5px solid #dcdcd8;display:grid;place-items:center;font-size:18px;transition:background .2s,color .2s,border-color .2s}
-.d3 .bx:hover .go{background:var(--ink);border-color:var(--ink);color:#fff}
-.d3 .bx.tif{background:var(--brief-navy);color:#fff;border-color:var(--brief-navy)}
-.d3 .bx.tif .bx-d{background:#f2c200;color:#15161c}
-.d3 .bx.tif .bx-k{color:#fff}
-.d3 .bx.tif .bx-days{color:rgba(255,255,255,.7)}
-.d3 .bx.tif .go{border-color:rgba(255,255,255,.35)}
-.d3 .bx-list.two .bx{grid-template-columns:150px 1fr}
-.d3 .bx-list.two .go{display:none}
-.d3 .bx-list.two .bx-t{font-size:23px}
-.d3 .bx-list.two .bx-b{padding:22px 24px}
-.d3 .bx-list.two .bx-logos img{height:34px;max-width:150px}
-.d3 .bx-none{margin-top:20px;color:var(--muted)}
-.d3 .bx-none a{color:var(--ink);text-decoration:underline}
-@media (max-width:1000px){.d3 .bx-list.two{grid-template-columns:1fr}}
-@media (max-width:760px){
-  .d3 .bx,.d3 .bx-list.two .bx{grid-template-columns:96px 1fr;border-radius:18px 0 18px 18px}
-  .d3 .bx .go{display:none}
-  .d3 .bx-d{padding:14px 6px}
-  .d3 .bx-d b{font-size:40px}
-  .d3 .bx-d em,.d3 .bx.past .bx-d em{font-size:17px}
-  .d3 .bx-d i{font-size:16px}
-  .d3 .bx-b,.d3 .bx-list.two .bx-b{padding:16px 16px 18px;gap:8px}
-  .d3 .bx-k{font-size:13px}
-  .d3 .bx-days{display:block;margin:6px 0 0}
-  .d3 .bx-t,.d3 .bx-list.two .bx-t{font-size:19px}
-  .d3 .bx-logos{gap:16px}
-  .d3 .bx-logos img,.d3 .bx-list.two .bx-logos img{height:28px;max-width:120px}
-  .d3 .bl-next{border-radius:16px 0 16px 16px!important}
-  .d3 .bl-next .sp{padding:14px 24px}
-  .d3 .bl-next .sp img{height:36px}
-}
-
-/* 4 Feb Briefing page: event colour (Security #939AA1) on the top band only; text black/grey; buttons follow the Buttons switch */
-.d3.t-security .ev-head{background:#939aa1;box-shadow:0 0 0 100vmax #939aa1}
-.d3[data-page="brief-event"] :is(.ag-time b,.spk2 b){color:var(--ink)!important}
-
-/* ---- D3 report download page ---- */
-.d3 .rpt-band{background:linear-gradient(120deg,#0d0f2b,#1b1f4d)}
-.d3 .rpt-band :is(h1,p,.wpd-back,.wpd-kick){color:#fff!important}
-.d3 .rpt-band .wpd-kick{color:#fff;opacity:.85;letter-spacing:.14em}
-.d3 .rpt-cover img{aspect-ratio:1024/724;object-fit:cover;width:100%;height:auto;box-shadow:0 10px 30px rgba(0,0,0,.18)}
-.d3 .rpt-author{display:flex;align-items:center;gap:10px}
-.d3 .rpt-author img{width:34px;height:34px;border-radius:50%;object-fit:cover}
-.d3 .rpt-facts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0 18px}
-.d3 .rpt-stat{border-top:4px solid var(--res);background:#f4f4f1;padding:18px 20px}
-.d3 .rpt-stat b{display:block;font:800 44px/1 var(--body);color:var(--res);letter-spacing:-.02em}
-.d3 .rpt-stat span{display:block;margin-top:8px;font-size:15px;line-height:1.45}
-.d3 .rpt-quote{margin:6px 0 26px;padding:6px 0 6px 22px;border-left:4px solid var(--res)}
-.d3 .rpt-quote p{font:600 21px/1.4 var(--slab)}
-.d3 .rpt-quote cite{display:block;margin-top:10px;font:600 12px var(--body);letter-spacing:.04em;color:var(--muted);font-style:normal}
-.d3 .rpt-grid .cover-p img{aspect-ratio:1024/724;object-fit:cover}
-.d3 .rpt-btn{background:var(--res)!important;color:#fff!important;border-color:var(--res)!important}
-@media (max-width:760px){.d3 .rpt-facts{grid-template-columns:1fr}.d3 .rpt-stat b{font-size:36px}.d3 .rpt-quote p{font-size:18px}}

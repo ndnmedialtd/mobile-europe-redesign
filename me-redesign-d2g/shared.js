@@ -38,16 +38,14 @@ window.PIN = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><p
 
   // Ticker items: the next Briefing first, then what's coming up
   const tickerItems = [
-    `<a href="briefing-event.html"><em>Tue 24 Nov</em> AI in Network Optimisation: Finding Forgotten Revenue · Live online, 09:30 GMT · <u>Register free</u></a>`,
-    `<a href="events.html"><em>10 Dec</em> Telecoms in Focus</a>`,
-    `<a href="the-briefing.html"><em>4 Feb</em> The Briefing: The critical role of telcos in defence</a>`,
+    `<a href="briefing-defence.html"><em>Thu 4 Feb</em> The critical role of telcos in defence · Live online, 09:30 GMT · <u>Register free</u></a>`,
     `<a href="the-briefing.html"><em>15 Apr</em> The Briefing: Extracting the full potential of 5G Standalone</a>`,
-    `<a href="research.html"><em>New report</em> OSS: Why trusted data matters as a catalyst for AI modernisation</a>`
+    `<a href="research-report.html"><em>New report</em> OSS: Why trusted data matters as a catalyst for AI modernisation</a>`
   ].join('<i aria-hidden="true">◆</i>');
 
   const header = `
   ${page === 'brief' || page === 'brief-event' ? `<div class="util"><div class="wrap">
-    <a class="tk-label" href="briefing-event.html">Next Briefing</a>
+    <a class="tk-label" href="briefing-defence.html">Next Briefing</a>
     <div class="ticker" aria-label="Upcoming Briefings and new reports">
       <div class="tk-track">
         <span class="tk-set">${tickerItems}<i aria-hidden="true">◆</i></span>
@@ -75,7 +73,7 @@ window.PIN = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><p
       <img src="https://www.mobileeurope.co.uk/wp-content/uploads/2025/08/MobileEurope-logo-wide-strap-v4.png" alt="Mobile Europe: Communications infrastructure and digital services in EMEA" width="1343" height="236">
     </a>
     <div class="franchises">
-      <a class="fr brief${page === 'brief' || page === 'brief-event' ? ' active' : ''}" href="the-briefing.html"${page === 'brief' || page === 'brief-event' ? ' aria-current="page"' : ''}><small>Live events</small><b>The Briefing</b><span>Next: 24 Nov · AI &amp; Revenue</span></a>
+      <a class="fr brief${page === 'brief' || page === 'brief-event' ? ' active' : ''}" href="the-briefing.html"${page === 'brief' || page === 'brief-event' ? ' aria-current="page"' : ''}><small>Live events</small><b>The Briefing</b><span>Next: 4 Feb · Telcos in defence</span></a>
       <a class="fr res${page === 'res' ? ' active' : ''}" href="research.html"${page === 'res' ? ' aria-current="page"' : ''}><small>Reports</small><b>Independent<br>Research</b><span>New: OSS &amp; AI modernisation</span></a>
     </div>
     <div class="mast-tools">
@@ -98,8 +96,8 @@ window.PIN = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><p
     <a href="news.html" class="${page === 'news' ? 'on' : ''}">News</a><a href="insights.html" class="${page === 'insights' ? 'on' : ''}">Insights</a><a href="cxo.html" class="${page === 'cxo' ? 'on' : ''}">CxO Zone</a><a href="white-papers.html" class="${page === 'white-papers' ? 'on' : ''}">Downloads</a><a href="videos.html" class="${page === 'videos' ? 'on' : ''}">Videos</a><a href="events.html" class="${page === 'events' ? 'on' : ''}">Events</a>
     <div class="nav-promo" aria-roledescription="carousel" aria-label="Next Briefing and latest report">
       <div class="np-slides">
-        <a class="np-slide cur" href="briefing-event.html"><b>Next Briefing</b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>AI &amp; Revenue</span><u>24 November</u></a>
-        <a class="np-slide" href="research.html" tabindex="-1" aria-hidden="true"><b>New report</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>OSS &amp; AI modernisation</span><u>Download</u></a>
+        <a class="np-slide cur" href="briefing-defence.html"><b>Next Briefing</b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Telcos in defence</span><u>4 February</u></a>
+        <a class="np-slide" href="research-report.html" tabindex="-1" aria-hidden="true"><b>New report</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>OSS &amp; AI modernisation</span><u>Download</u></a>
       </div>
       <button class="np-next" type="button" aria-label="Show next: latest report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
@@ -129,10 +127,10 @@ window.PIN = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><p
     <div class="legal">Design mockup: not the live site. Content and images from mobileeurope.co.uk, used for layout only.</div>
   </div></footer>`;
 
-  const pages = [['index.html', 'home', 'Homepage'], ['news.html', 'news', 'News'], ['channels.html', 'topics', 'Channels'], ['insights.html', 'insights', 'Insights'], ['cxo.html', 'cxo', 'CxO Zone'], ['white-papers.html', 'white-papers', 'Downloads'], ['videos.html', 'videos', 'Videos'], ['events.html', 'events', 'Events'], ['category-5g.html', 'cat', '5G & Beyond'], ['article.html', 'article', 'Article'], ['the-briefing.html', 'brief', 'The Briefing'], ['briefing-event.html', 'brief-event', 'Briefing sign-up'], ['research.html', 'res', 'Research'], ['members.html', 'members', 'Members area'], ['about.html', 'about', 'About'], ['white-paper.html', 'wp-dl', 'White paper download']];
+  const pages = [['index.html', 'home', 'Homepage'], ['news.html', 'news', 'News'], ['channels.html', 'topics', 'Channels'], ['insights.html', 'insights', 'Insights'], ['cxo.html', 'cxo', 'CxO Zone'], ['white-papers.html', 'white-papers', 'Downloads'], ['videos.html', 'videos', 'Videos'], ['events.html', 'events', 'Events'], ['category-5g.html', 'cat', '5G & Beyond'], ['article.html', 'article', 'Article'], ['the-briefing.html', 'brief', 'The Briefing'], ['briefing-defence.html', 'brief-event', 'Briefing sign-up'], ['research.html', 'res', 'Research'], ['research-report.html', 'res', 'Report download'], ['members.html', 'members', 'Members area'], ['about.html', 'about', 'About'], ['white-paper.html', 'wp-dl', 'White paper download']];
   const idx = Math.max(0, pages.findIndex(p => p[1] === page));
   const toolbar = `<div class="mock">
-    <span class="lbl" style="padding:0 2px 0 6px;color:#888">Mockup</span><select id="ver-switch" aria-label="Mockup version"><option value="me-redesign-d2a">D2A</option><option value="me-redesign-d2b">D2B</option><option value="me-redesign-d2c">D2C</option><option value="me-redesign-d2d">D2D</option><option value="me-redesign-d2e">D2E</option><option value="me-redesign-d2g">D2G</option><option value="me-redesign-d3">D3</option></select><span class="div"></span>
+    <span class="lbl" style="padding:0 2px 0 6px;color:#888">Mockup</span><select id="ver-switch" aria-label="Mockup version"><option value="me-redesign-d2a">D2A</option><option value="me-redesign-d2b">D2B</option><option value="me-redesign-d2c">D2C</option><option value="me-redesign-d2d">D2D</option><option value="me-redesign-d2e">D2E</option><option value="me-redesign-d2g">D2G</option><option value="me-redesign-d3">D3</option><option value="me-redesign-d4">D4</option><option value="me-redesign-d4a">D4A</option></select><span class="div"></span>
     <a href="${pages[(idx + pages.length - 1) % pages.length][0]}" aria-label="Previous page">←</a>
     <select aria-label="Jump to page" onchange="location.href=this.value">
       ${pages.map(p => `<option value="${p[0]}"${p[1] === page ? ' selected' : ''}>${p[2]}</option>`).join('')}
@@ -251,8 +249,8 @@ window.PIN = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><p
     e.preventDefault(); f.hidden = true; f.closest('.modal-box').querySelector('.thanks-msg').hidden = false;
   }));
 
-  // Countdown to next Briefing (24 Nov 2026 09:30 GMT)
-  const target = Date.UTC(2026, 10, 24, 9, 30);
+  // Countdown to next Briefing (4 Feb 2027 09:30 GMT)
+  const target = Date.UTC(2027, 1, 4, 9, 30);
   function tick() {
     let s = Math.max(0, Math.floor((target - Date.now()) / 1000));
     const d = Math.floor(s / 86400); s %= 86400;
@@ -433,16 +431,16 @@ document.querySelectorAll('.wp-carousel').forEach(c => {
         ${sections.map(([h, k, t]) => `<li><a href="${h}"${k === page ? ' aria-current="page"' : ''}>${t}<span aria-hidden="true">›</span></a></li>`).join('')}
       </ul>
       <div class="mm-fr">
-        <a class="mm-brief" href="the-briefing.html"${page === 'brief' || page === 'brief-event' ? ' aria-current="page"' : ''}><b>The Briefing</b><span>Next: 24 Nov · AI &amp; Revenue</span></a>
+        <a class="mm-brief" href="the-briefing.html"${page === 'brief' || page === 'brief-event' ? ' aria-current="page"' : ''}><b>The Briefing</b><span>Next: 4 Feb · Telcos in defence</span></a>
         <a class="mm-res" href="research.html"${page === 'res' ? ' aria-current="page"' : ''}><b>Independent Research</b><span>New: OSS &amp; AI modernisation</span></a>
       </div>
       <div class="mm-label">Topics</div>
       <div class="mm-topics">
         ${cats.map(c => `<a href="${catHref(c)}"${c === cat ? ' aria-current="page"' : ''}>${esc(c)}</a>`).join('')}
       </div>
-      <a class="mm-next" href="briefing-event.html">
-        <small>Next Briefing · Tue 24 Nov</small>
-        <b>AI in Network Optimisation: Finding Forgotten Revenue</b>
+      <a class="mm-next t-security" href="briefing-defence.html">
+        <small>Next Briefing · Thu 4 Feb</small>
+        <b>The critical role of telcos in defence</b>
         <span class="btn pink">Register free</span>
       </a>
       <div class="mm-foot"><a href="#">Newsletter</a><a href="#">Advertise</a><a href="about.html">About</a><a href="#">Contact</a></div>
@@ -657,14 +655,14 @@ document.querySelectorAll('h1.ptitle').forEach(h => {
 // D2A / D2B version switch (mockup only): same page, other version
 (function () {
   const sel = document.getElementById('ver-switch'); if (!sel) return;
-  const here = (location.pathname.match(/\/(me-redesign(?:-d2[a-g]|-d3)?)\//) || [])[1] || 'me-redesign';
+  const here = (location.pathname.match(/\/(me-redesign(?:-d2[a-g]|-d3|-d4a?)?)\//) || [])[1] || 'me-redesign';
   sel.value = here;
   // pages that only exist in D2A/D2B fall back to the homepage elsewhere
   const ONLY_NEW = ['about.html', 'editorial-board.html', 'white-paper.html'];
   sel.addEventListener('change', () => {
     let file = location.pathname.split('/').pop() || 'index.html';
     if (/^me-redesign(-d2c)?$/.test(sel.value) && ONLY_NEW.includes(file)) file = 'index.html';
-    if (file === 'channels.html' && !/(d2[defg]|d3)$/.test(sel.value)) file = 'news.html';
+    if (file === 'channels.html' && !/(d2[defg]|d3|d4a?)$/.test(sel.value)) file = 'news.html';
     location.href = '../' + sel.value + '/' + file + location.search + location.hash;
   });
 })();

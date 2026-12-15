@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Independent Research – Mobile Europe D3 mockup</title>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto+Condensed:wght@400;500;600;700;900&family=Roboto:wght@400;500;600;700;800&family=Roboto+Slab:wght@500;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=d3a21">
+<link rel="stylesheet" href="styles.css?v=d3a23">
 <style>
 .r-intro{background:var(--res-soft);padding:30px 0}
 .r-intro p{font:500 22px/1.4 var(--body);max-width:880px;letter-spacing:-.01em}
@@ -51,7 +51,7 @@
 <!-- Cover header: big ME mark, tagline, Join | Log in -->
 <header class="cv-bar">
   <div class="cv-in">
-    <a class="cv-me me-built" href="index.html" aria-label="Mobile Europe home"><span class="me-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="ghost" d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/><circle cx="12" cy="12" r="2"/><path class="w1" d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4"/><path class="w2" d="M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/></svg></span><span class="me-stack"><b>MOBILE</b><b>EUROPE</b></span></a>
+    <a class="cv-me me-built" href="index.html" aria-label="Mobile Europe home"><span class="me-stack"><b>MOBILE</b><b>EUROPE</b></span></a>
     <div class="cv-id"><a class="cv-word-link" href="index.html" aria-label="Mobile Europe home"><img class="cv-word me-logo-h" src="../brand/me-logo-horizontal.png" alt="Mobile Europe" width="1426" height="167"></a><p class="cv-tag"><a href="index.html">Communications infrastructure and digital services in EMEA</a></p></div>
     <div class="cv-acct">
       <button class="cv-ico" type="button" id="cv-search" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
@@ -79,17 +79,16 @@
 <div class="r-intro"><div class="wrap r-introrow"><p>Leading authors give in-depth analysis of the critical topics affecting telcos. Our reports are <em>exclusive and 100% independent</em>: essential reading.</p><a class="btn" href="#" data-login>New report alerts</a></div></div>
 
 <main class="wrap">
-  <section class="r-latest has-anno">
-    <a href="research-report.html"><div class="cover"><img src="https://www.mobileeurope.co.uk/wp-content/uploads/2026/10/ME-Report-BLUEPLANET-COVER-v1.jpg" alt="OSS report cover"></div></a>
+  <a class="r-latest has-anno rl-card" href="research-report.html">
+    <div class="cover"><img src="https://www.mobileeurope.co.uk/wp-content/uploads/2026/10/ME-Report-BLUEPLANET-COVER-v1.jpg" alt="OSS report cover"></div>
     <div>
       <div class="kick" style="color:var(--res)">Our latest report · November 2026</div>
       <h1>OSS: Why trusted data matters as a catalyst for AI modernisation</h1>
       <p>Operators want to make greater use of AI, which makes modernising their OSS more important than ever. Moving from complex legacy systems to AI-native operations can be a puzzle. This report explains why OSS modernisation matters and what operators need to do to make AI-native operations a reality.</p>
       <div class="meta"><img src="https://www.mobileeurope.co.uk/wp-content/uploads/2026/10/Dawn.jpg" alt=""><div><b>Dawn Bushaus</b><span>Telecoms Analyst</span></div></div>
-      <div class="acts"><a class="btn" style="background:var(--res)" href="research-report.html">Download free report</a><a class="btn ghost" href="research-report.html">Read the summary</a></div>
-      <div class="thanks">With thanks to our sponsor · Blue Planet</div>
+            <div class="thanks">With thanks to our sponsor · Blue Planet</div>
     </div>
-  </section>
+  </a>
 
   <div class="sh res"><h2>All reports</h2></div>
   <div class="rf"><a class="on">All</a><a>AI &amp; Automation</a><a>5G</a><a>OSS/BSS</a><a>Private networks</a><a>Assurance</a><a>Location</a></div>
@@ -123,7 +122,7 @@
 </main>
 
 <div id="site-footer"></div>
-<script src="shared.js?v=d3a21"></script>
+<script src="shared.js?v=d3a23"></script>
 <script>
 (function () {
   document.getElementById('cv-menu').addEventListener('click', () => document.querySelector('.mast .burger').click());

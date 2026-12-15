@@ -80,12 +80,11 @@ for f in sorted(OUT.glob('*.html')):
     t = f.read_text()
     t = re.sub(r'(<body[^>]*class=")', r'\1d2g ', t, count=1)
     t = t.replace('Mobile Europe D2E mockup', 'Mobile Europe D2G mockup').replace('Mobile Europe – D2E homepage mockup', 'Mobile Europe – D2G homepage mockup')
-    t = re.sub(r'(styles\.css|shared\.js)\?v=d2e\d+', r'\1?v=d2g32', t)
+    t = re.sub(r'(styles\.css|shared\.js)\?v=d2e\d+', r'\1?v=d2g41', t)
     # trial: the big ME mark is built in the page: MOBILE / EUROPE stacked in bold on the red square
     t = t.replace('<a class="cv-me" href="index.html" aria-label="Mobile Europe home"><img src="../brand/me-mark.png" alt="ME" width="400" height="400"></a>',
                   '<a class="cv-me me-built" href="index.html" aria-label="Mobile Europe home"><span class="me-stack"><b>MOBILE</b><b>EUROPE</b></span></a>')
-    ico = ICONS['broadcast']   # the red logo always carries the homepage icon
-    t = t.replace('<span class="me-stack">', '<span class="me-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ico + '</svg></span><span class="me-stack">', 1)
+    # (the animated broadcast icon that used to sit top left of the red logo has been removed)
     # section icon: a second little icon, in black, beside the broadcast icon inside the red logo (not on the homepage)
     if SHOW_SECTION_ICON and f.name in SECTION:
         sec_ico = ('<span class="me-ico me-sec" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
@@ -116,16 +115,59 @@ CSS = """
 /* the section's own icon, in black, just right of the broadcast icon */
 .d2g .me-ico.me-sec{left:36cqw;color:var(--ink)}
 @container (max-width:100px){.d2g .me-ico.me-sec{left:43cqw}}
-/* broadcast icon: the waves radiate out from the dot, inner then outer, on a slow loop;
-   a dark red copy of the waves stays behind them all the time, so the icon keeps its shape */
-.d2g .me-ico .ghost{stroke:#8e0a27}
-.d2g .cv-me .me-ico .w1,.d2g .cv-me .me-ico .w2{transform-origin:12px 12px;animation:meWave 2.4s ease-out infinite}
-.d2g .cv-me .me-ico .w2{animation-delay:.35s}
-@keyframes meWave{0%{opacity:0;transform:scale(.7)}25%{opacity:1;transform:scale(1)}60%{opacity:1;transform:scale(1.04)}100%{opacity:0;transform:scale(1.12)}}
-@media (prefers-reduced-motion:reduce){.d2g .cv-me .me-ico .w1,.d2g .cv-me .me-ico .w2{animation:none}}
 /* The Briefing page: the logo's bottom edge lines up with the baseline of THE BRIEFING (logo a little bigger, title moved right to keep the gap) */
-@media (min-width:1101px){.d2g[data-page="brief"] .cv-me.me-built{width:135px!important;height:135px!important;margin-bottom:-85px!important}.d2g[data-page="brief"] .fband .wrap{padding-left:179px!important}}
-@media (max-width:1100px) and (min-width:761px){.d2g[data-page="brief"]{--bme:min(130px,calc(75px + 5vw))}.d2g[data-page="brief"] .cv-me.me-built{width:var(--bme)!important;height:var(--bme)!important;margin-bottom:calc(50px - var(--bme))!important}.d2g[data-page="brief"] .fband .wrap{padding-left:calc(var(--bme) + 44px)!important}}
+@media (min-width:1101px){.d2g[data-page="brief"] .cv-me.me-built{width:155px!important;height:155px!important;margin-bottom:-105px!important}.d2g[data-page="brief"] .fband .wrap{padding-left:199px!important}}
+@media (max-width:1100px) and (min-width:761px){.d2g[data-page="brief"]{--bme:min(150px,calc(87px + 5.75vw))}.d2g[data-page="brief"] .cv-me.me-built{width:var(--bme)!important;height:var(--bme)!important;margin-bottom:calc(50px - var(--bme))!important}.d2g[data-page="brief"] .fband .wrap{padding-left:calc(var(--bme) + 44px)!important}}
+/* the big logo (homepage and Independent Research) a bit bigger: 150 -> 170 on desktop, title moved right to keep the gap */
+@media (min-width:1280px){.d2g[data-page="home"] .cv-me.me-built{width:170px!important;height:170px!important;margin-bottom:-102px!important}}
+@media (min-width:761px) and (max-width:1279px){.d2g[data-page="home"] .cv-me.me-built{width:158px!important;height:158px!important;margin-bottom:-102px!important}}
+@media (max-width:760px){.d2g[data-page="home"] .cv-me.me-built{width:96px!important;height:96px!important;margin-bottom:-54px!important}}
+@media (min-width:1101px){.d2g[data-page="res"] .cv-me.me-built{width:170px!important;height:170px!important;margin-bottom:-120px!important}.d2g[data-page="res"] .fband .wrap{padding-left:214px!important}}
+@media (max-width:1100px) and (min-width:761px){.d2g[data-page="res"] .cv-me.me-built{width:138px!important;height:138px!important;margin-bottom:-88px!important}.d2g[data-page="res"] .fband .wrap{padding-left:182px!important}}
+@media (max-width:760px){.d2g[data-page="res"] .cv-me.me-built{width:82px!important;height:82px!important;margin-bottom:-54px!important}}
 """
-(OUT / 'styles.css').write_text((OUT / 'styles.css').read_text() + CSS)
+
+# ---- The Briefing (same as D3): live nav, new cards, Previous page, next Briefing 4 Feb with its own event page ----
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+for name in ('the-briefing.html', 'briefing-event.html'):
+    f = OUT / name
+    t = f.read_text()
+    old = '<a href="#">On demand</a><a href="#">Sponsor a Briefing</a><a href="#">Contact</a>'
+    assert old in t, name
+    f.write_text(t.replace(old, '<a href="#">Previous briefings</a><a href="#">Contact</a>'))
+import d3_briefing, d3_next_briefing
+d3_briefing.apply(OUT.parent, OUT)
+d3_next_briefing.apply(OUT)
+# report download page (from D3), with the form at the top beside the headline
+import d3_report
+d3_report.apply(OUT, form_top=True)
+
+# Research page: the latest-report box is one white card with a soft shadow, all of it a link to the report page;
+# no buttons; the headline underlines on hover like the homepage cover headlines
+f = OUT / 'research.html'
+t = f.read_text()
+old_open = '<section class="r-latest has-anno">\n    <a href="research-report.html"><div class="cover">'
+assert old_open in t
+t = t.replace(old_open, '<a class="r-latest has-anno rl-card" href="research-report.html">\n    <div class="cover">', 1)
+t = t.replace('alt="OSS report cover"></div></a>', 'alt="OSS report cover"></div>', 1)
+t = t.replace('<div class="acts"><a class="btn" style="background:var(--res)" href="research-report.html">Download free report</a><a class="btn ghost" href="research-report.html">Read the summary</a></div>\n', '', 1)
+i = t.index('<a class="r-latest has-anno rl-card"'); j = t.index('</section>', i)
+t = t[:j] + '</a>' + t[j + len('</section>'):]
+assert 'Read the summary' not in t
+f.write_text(t)
+BRIEF_CSS = (d3_briefing.CSS + d3_next_briefing.EVENT_CSS + d3_report.CSS).replace('.d3', '.d2g') + d3_report.TOP_CSS + """
+/* tab row scrolls sideways (overflow:auto) and clipped the top of the active tab's curved corner: give it headroom */
+@media (min-width:761px){.d2g.d2d:is([data-page="brief"],[data-page="brief-event"],[data-page="res"])[data-page] .cv-sections .wrap{height:42px!important;padding-top:4px!important}.d2g.d2d:is([data-page="brief"],[data-page="brief-event"],[data-page="res"])[data-page] .cv-sections{margin-top:-42px!important}}
+/* article hero: no date above the headline (it is under the tags further down) */
+.d2g .ac-head .cv-meta time{display:none!important}
+/* Research page latest-report card */
+.d2g .r-latest.rl-card{display:grid;background:#fff;color:var(--ink);text-decoration:none;margin-top:34px;padding:34px 40px;border-radius:24px 0 24px 24px;box-shadow:0 10px 34px rgba(14,17,64,.12);transition:box-shadow .2s,transform .2s}
+.d2g .r-latest.rl-card:hover{box-shadow:0 16px 44px rgba(14,17,64,.2)}
+.d2g .r-latest.rl-card:hover .cover{transform:rotate(0) translateY(-3px)}
+.d2g .r-latest.rl-card:hover h1{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.d2g .r-latest.rl-card .thanks{margin-top:20px}
+@media (max-width:760px){.d2g .r-latest.rl-card{padding:22px 20px;margin-top:22px}}
+"""
+(OUT / 'styles.css').write_text((OUT / 'styles.css').read_text() + CSS + BRIEF_CSS)
 print('built', len(list(OUT.glob('*.html'))), 'pages in', OUT.name)

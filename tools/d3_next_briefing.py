@@ -136,7 +136,7 @@ def ag(time, kind, title='', bullets=(), speakers=(), grid=False, ss=False, para
 
 def build_event_page(out):
     t = (out / 'briefing-event.html').read_text()
-    t = re.sub(r'<title>[^<]*</title>', f'<title>{NEW_T} – Mobile Europe D3 mockup</title>', t)
+    t = re.sub(r'<title>[^<]*</title>', f'<title>{NEW_T} – Mobile Europe D2G mockup</title>', t)
     t = re.sub(r'(<body[^>]*class=")', r'\1t-security ', t, count=1)
     head = f'''<header class="ev-head">
       <a class="back" href="the-briefing.html">← All Briefings</a>

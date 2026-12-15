@@ -1,5 +1,126 @@
 [
  {
+  "key": "live-55623",
+  "slug": "sparkle-bezeq-subsea-cable",
+  "date": "2026-12-15",
+  "title": "Sparkle, Bezeq to build subsea cable between Italy and Israel",
+  "excerpt": "Sparkle has signed an agreement with Israeli telecoms company Bezeq to build a new subsea cable connecting Italy and Israel. Named MizdOr, the cable will link Milan with Haifa, creating a new…",
+  "img": "https://www.mobileeurope.co.uk/wp-content/uploads/2026/12/Sparkle-.png",
+  "tag": "Middle East & Africa",
+  "insight": false,
+  "link": "https://www.mobileeurope.co.uk/sparkle-bezeq-subsea-cable/"
+ },
+ {
+  "key": "live-55620",
+  "slug": "ericsson-sean-cryan",
+  "date": "2026-12-15",
+  "title": "Ericsson appoints Sean Cryan as new EMEA chief",
+  "excerpt": "Ericsson has appointed Sean Cryan as its new Head of Market Area Europe, Middle East and Africa (EMEA) and Senior Vice President, with effect from 1 January 2027. Cryan, who currently leads…",
+  "img": "https://www.mobileeurope.co.uk/wp-content/uploads/2026/12/Ericsson-EMEA.png",
+  "tag": "CxO",
+  "insight": false,
+  "link": "https://www.mobileeurope.co.uk/ericsson-sean-cryan/"
+ },
+ {
+  "key": "live-55616",
+  "slug": "salesforce-svp-middle-east",
+  "date": "2026-12-15",
+  "title": "Salesforce SVP: ‘AI advantage comes down to execution, not geography’",
+  "excerpt": "Salesforce Senior Vice President and General Manager of the Middle East, Mohammed Alkhotani, has warned businesses cannot afford to sit on the sidelines as AI adoption accelerates across the Middle East. By…",
+  "img": "https://www.mobileeurope.co.uk/wp-content/uploads/2026/12/Salesforce-SVP.png",
+  "tag": "Middle East & Africa",
+  "insight": true,
+  "link": "https://www.mobileeurope.co.uk/salesforce-svp-middle-east/"
+ },
+ {
+  "key": "live-55590",
+  "slug": "cma-nexfibre-substanial",
+  "date": "2026-12-14",
+  "title": "CMA blocks £2bn Nexfibre takeover of Substantial",
+  "excerpt": "The Competition and Markets Authority (CMA) has blocked Nexfibre’s proposed £2 billion takeover of Substantial. Following an in-depth investigation which found the deal would significantly reduce competition in the UK broadband market…",
+  "img": "https://www.mobileeurope.co.uk/wp-content/uploads/2026/08/Nexfibre-ME-768x512.jpg",
+  "tag": "Financial/Regulation",
+  "insight": false,
+  "link": "https://www.mobileeurope.co.uk/cma-nexfibre-substanial/"
+ },
+ {
+  "key": "live-55587",
+  "slug": "medusa-submarine-cable-libya",
+  "date": "2026-12-14",
+  "title": "Medusa expands Mediterranean network with Libya landing",
+  "excerpt": "The Medusa Submarine Cable has landed in Libya. In a bid to improve the country’s international connectivity, the move is expected to support Libya’s digital development and build a more connected Mediterranean…",
+  "img": "https://www.mobileeurope.co.uk/wp-content/uploads/2026/12/Libya.png",
+  "tag": "Middle East & Africa",
+  "insight": false,
+  "link": "https://www.mobileeurope.co.uk/medusa-submarine-cable-libya/"
+ },
+ {
+  "key": "live-55540",
+  "slug": "technology-trends-2027",
+  "date": "2026-12-14",
+  "title": "The technology trends set to shape 2027",
+  "excerpt": "As 2027 approaches, the technology industry is preparing for another year of change. From AI and data sovereignty to connectivity and cybersecurity, businesses will face new challenges and opportunities. Following Mobile Europe’s…",
+  "img": "https://www.mobileeurope.co.uk/wp-content/uploads/2026/12/2027-Trends.png",
+  "tag": "5G & Beyond",
+  "insight": true,
+  "link": "https://www.mobileeurope.co.uk/technology-trends-2027/"
+ },
+ {
+  "key": "live-55520",
+  "slug": "exa-ahmed-essam-ceo",
+  "date": "2026-12-11",
+  "title": "EXA Infrastructure names ex-Vodafone boss as new CEO",
+  "excerpt": "EXA Infrastructure has appointed Ahmed Essam as its new CEO, with the appointment taking effect on 1 April 2027. Essam joins from Vodafone, where he held the position of CEO of European…",
+  "img": "https://www.mobileeurope.co.uk/wp-content/uploads/2026/12/EXA-CEO.png",
+  "tag": "CxO",
+  "insight": false,
+  "link": "https://www.mobileeurope.co.uk/exa-ahmed-essam-ceo/"
+ },
+ {
+  "key": "live-55482",
+  "slug": "ericsson-swisscom-group-italy",
+  "date": "2026-12-11",
+  "title": "Ericsson expands Swisscom partnership to include Italy",
+  "excerpt": "Ericsson and Swisscom Group are expanding their long-running partnership into Italy, building on more than 10 years of working together in Switzerland. As a result, the partnership will see Ericsson continue to…",
+  "img": "https://www.mobileeurope.co.uk/wp-content/uploads/2026/12/Ericsson-Swisscom.png",
+  "tag": "5G & Beyond",
+  "insight": false,
+  "link": "https://www.mobileeurope.co.uk/ericsson-swisscom-group-italy/"
+ },
+ {
+  "key": "live-55478",
+  "slug": "vodafone-ireland-ecas",
+  "date": "2026-12-11",
+  "title": "Vodafone Ireland secures €20.5m emergency call services contract",
+  "excerpt": "Vodafone Ireland has secured a decade-long contract to operate the country’s Emergency Call Answering Service (ECAS), in a deal worth €20.5 million. The announcement was made by Minister for Culture, Communications and…",
+  "img": "https://www.mobileeurope.co.uk/wp-content/uploads/2026/12/Vodafone-Ireland.png",
+  "tag": "5G & Beyond",
+  "insight": false,
+  "link": "https://www.mobileeurope.co.uk/vodafone-ireland-ecas/"
+ },
+ {
+  "key": "live-55475",
+  "slug": "bics-ibasis-deal",
+  "date": "2026-12-11",
+  "title": "BICS to acquire iBASIS in €107m deal",
+  "excerpt": "BICS has agreed to acquire a 100% stake in France-based international communications carrier iBASIS Group in a deal worth an expected €107 million. The combined business will be better placed to invest…",
+  "img": "https://www.mobileeurope.co.uk/wp-content/uploads/2026/12/iBASIS.png",
+  "tag": "5G & Beyond",
+  "insight": false,
+  "link": "https://www.mobileeurope.co.uk/bics-ibasis-deal/"
+ },
+ {
+  "key": "live-54904",
+  "slug": "ai-assisted-oss-telefonica",
+  "date": "2026-12-10",
+  "title": "AI-assisted engineering set to change future OSS, says Telefónica Deutschland",
+  "excerpt": "Telefónica Deutschland is looking to expand the role of AI in network design and service delivery, moving beyond its traditional use in network operations. Speaking to Mobile Europe for its ‘OSS: Why…",
+  "img": "https://www.mobileeurope.co.uk/wp-content/uploads/2025/02/Telefonica-AdobeStock_483890217_Editorial_Use_Only-768x512.jpeg",
+  "tag": "BSS/OSS/CX",
+  "insight": false,
+  "link": "https://www.mobileeurope.co.uk/ai-assisted-oss-telefonica/"
+ },
+ {
   "key": "live-55463",
   "slug": "u6ghz-in-2026-how-far-has-the-industry-come",
   "date": "2026-12-10",
@@ -196,126 +317,5 @@
   "tag": "Middle East & Africa",
   "insight": false,
   "link": "https://www.mobileeurope.co.uk/vodafone-africa-connectivity-deal/"
- },
- {
-  "key": "live-55384",
-  "slug": "ai-adoption-is-only-as-fast-as-your-delivery",
-  "date": "2026-12-02",
-  "title": "AI adoption is only as fast as your delivery",
-  "excerpt": "Partner Content: The conversation around AI adoption in telecom often centres on models, use cases and budgets. But in many cases, it’s the investments that operators have already made that determine the…",
-  "img": "https://www.mobileeurope.co.uk/wp-content/uploads/2026/12/Software-Mind.png",
-  "tag": "Access",
-  "insight": true,
-  "link": "https://www.mobileeurope.co.uk/ai-adoption-is-only-as-fast-as-your-delivery/"
- },
- {
-  "key": "live-55378",
-  "slug": "nokia-t-mobile-nvidia-ai",
-  "date": "2026-12-02",
-  "title": "Nokia, T-Mobile and Nvidia trial AI-powered stadium technology",
-  "excerpt": "Nokia, T-Mobile and Nvidia are testing how AI can transform stadium operations, using a new network technology deployment at AEG’s Dignity Health Sports Park in Los Angeles. The project brings together robotics…",
-  "img": "https://www.mobileeurope.co.uk/wp-content/uploads/2024/05/Nvidia-logo-AdobeStock_688063163_Editorial_Use_Only-768x512.jpeg",
-  "tag": "5G & Beyond",
-  "insight": false,
-  "link": "https://www.mobileeurope.co.uk/nokia-t-mobile-nvidia-ai/"
- },
- {
-  "key": "live-55375",
-  "slug": "ericsson-leonardo-italian-navy-5g",
-  "date": "2026-12-01",
-  "title": "Ericsson, Leonardo, Italian Navy trial 5G for joint military operations",
-  "excerpt": "Ericsson, Leonardo and the Italian Navy have trialled 5G Standalone (5G SA) technology to improve how military forces communicate. Building on the initial trial which took place last summer, led by the…",
-  "img": "https://www.mobileeurope.co.uk/wp-content/uploads/2022/01/images_mp-ericsson-hq-signage-07-original-768x512.jpeg",
-  "tag": "5G & Beyond",
-  "insight": false,
-  "link": "https://www.mobileeurope.co.uk/ericsson-leonardo-italian-navy-5g/"
- },
- {
-  "key": "live-55372",
-  "slug": "uk-gov-pstn-shutdown",
-  "date": "2026-12-01",
-  "title": "UK govt calls on telcos to put customer safety first amid PSTN switch-off",
-  "excerpt": "The UK government has urged telecom providers to make sure the final stages of the Public Switched Telephone Network (PSTN) switch-off are completed safely. In an open letter addressed to the CEOs…",
-  "img": "https://www.mobileeurope.co.uk/wp-content/uploads/2026/12/UK-Minister.png",
-  "tag": "Access",
-  "insight": false,
-  "link": "https://www.mobileeurope.co.uk/uk-gov-pstn-shutdown/"
- },
- {
-  "key": "live-55370",
-  "slug": "nokia-utility-connect-network",
-  "date": "2026-12-01",
-  "title": "Nokia, Utility Connect long-term deal for Dutch LTE-M network",
-  "excerpt": "Nokia and Utility Connect have signed a long-term agreement to roll out a private LTE-M network across the Netherlands. As a result, the telecom giant will be using he 450 MHz spectrum…",
-  "img": "https://www.mobileeurope.co.uk/wp-content/uploads/2023/09/Nokia-Dallas-Office-768x512.jpg",
-  "tag": "Access",
-  "insight": false,
-  "link": "https://www.mobileeurope.co.uk/nokia-utility-connect-network/"
- },
- {
-  "key": "live-55367",
-  "slug": "telefonica-5g-madrid-metro",
-  "date": "2026-11-30",
-  "title": "Telefónica expands 5G+ coverage across Madrid Metro",
-  "excerpt": "Telefónica has expanded its 5G coverage across the Madrid Metro. As a result, Movistar 5G+ now available at 18 stations across the Spanish capital including Sol, Nuevos Ministerios, Plaza de Castilla, Plaza…",
-  "img": "https://www.mobileeurope.co.uk/wp-content/uploads/2026/11/Madrid-Metro.png",
-  "tag": "5G & Beyond",
-  "insight": false,
-  "link": "https://www.mobileeurope.co.uk/telefonica-5g-madrid-metro/"
- },
- {
-  "key": "live-55363",
-  "slug": "elisa-drei-europe-5g",
-  "date": "2026-11-30",
-  "title": "Elisa, Drei launch Europe’s first commercial 5G SA roaming service",
-  "excerpt": "Finnish telecoms operator Elisa and Austrian mobile network operator Hutchison Drei Austria have launched Europe’s first commercial 5G Standalone (SA) international roaming service. In partnership with BICS, a Proximus Global company, customers…",
-  "img": "https://www.mobileeurope.co.uk/wp-content/uploads/2023/10/5G-phone-AdobeStock_296909881-768x512.jpeg",
-  "tag": "5G & Beyond",
-  "insight": false,
-  "link": "https://www.mobileeurope.co.uk/elisa-drei-europe-5g/"
- },
- {
-  "key": "live-55357",
-  "slug": "london-fixed-its-connectivity-underground-the-streets-are-next",
-  "date": "2026-11-30",
-  "title": "London fixed its connectivity underground. The streets are next",
-  "excerpt": "Partner Content: London has proved it can transform connectivity in one of the world’s most challenging environments: the Underground. So why are we still struggling to deliver the same experience on the…",
-  "img": "https://www.mobileeurope.co.uk/wp-content/uploads/2026/11/Boldyn_Networks-.png",
-  "tag": "Access",
-  "insight": true,
-  "link": "https://www.mobileeurope.co.uk/london-fixed-its-connectivity-underground-the-streets-are-next/"
- },
- {
-  "key": "live-55352",
-  "slug": "du-dxb-connectivity",
-  "date": "2026-11-27",
-  "title": "Du deploys 5G+ network at Dubai International Airport",
-  "excerpt": "Du has deployed 5G+ connectivity at Dubai International Airport (DXB), offering download speeds of more than 3 Gbps. The move, in partnership with Dubai Airports, is designed to provide fast and reliable…",
-  "img": "https://www.mobileeurope.co.uk/wp-content/uploads/2026/11/DXB-telecom.png",
-  "tag": "Middle East & Africa",
-  "insight": false,
-  "link": "https://www.mobileeurope.co.uk/du-dxb-connectivity/"
- },
- {
-  "key": "live-55316",
-  "slug": "openrach-pstn-switch-off-call",
-  "date": "2026-11-27",
-  "title": "Openreach calls on critical services to migrate before PSTN switch-off",
-  "excerpt": "Openreach has called for emergency services and public sector companies still using legacy ISDN and Multiline phone services to take urgent action ahead of the Public Switched Telephone Network (PSTN) switch-off on…",
-  "img": "https://www.mobileeurope.co.uk/wp-content/uploads/2026/07/Openreach-768x511.png",
-  "tag": "Access",
-  "insight": false,
-  "link": "https://www.mobileeurope.co.uk/openrach-pstn-switch-off-call/"
- },
- {
-  "key": "live-55314",
-  "slug": "bt-cyber-sme",
-  "date": "2026-11-27",
-  "title": "BT teams up with tech giants to help small businesses fight cyber attacks",
-  "excerpt": "BT has launched a nationwide scheme to help small businesses defend themselves from cyber threats. The programme, Cyber Prepared UK, will offer practical training to help businesses spot attacks, strengthen their security…",
-  "img": "https://www.mobileeurope.co.uk/wp-content/uploads/2021/05/images_2019_Companies_BT_new_logo_Cropped-768x512.jpg",
-  "tag": "Automation/AI",
-  "insight": false,
-  "link": "https://www.mobileeurope.co.uk/bt-cyber-sme/"
  }
 ]
