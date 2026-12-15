@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mobile Europe – D4 homepage mockup</title>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto+Condensed:wght@400;500;600;700;900&family=Roboto:wght@300;400;500;600;700;800&family=Roboto+Slab:wght@400;500;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=d4a2">
+<link rel="stylesheet" href="styles.css?v=d4a4">
 <style>
 /* D2A: animate between pages (Chrome, Edge, Safari 18.2+; other browsers just load the page) */
 @view-transition{navigation:auto}
@@ -187,7 +187,7 @@
 </main>
 
 <div id="site-footer"></div>
-<script src="shared.js?v=d4a2"></script>
+<script src="shared.js?v=d4a4"></script>
 <script>
 // Cover page: rotate cover stories; reuse the site menu and search
 (function () {
@@ -216,15 +216,18 @@
 (function () {
   const U = 'https://www.mobileeurope.co.uk/wp-content/uploads/';
   const EV = {
-    brief: { cls: 'brief', name: 'The Briefing', when: 'Thu 4 Feb · 09:30 GMT', date: '2027-02-04', title: 'The critical role of telcos in defence', href: 'briefing-defence.html', cta: 'Register free', topic: 'Security', sponsor: 'Red Hat', speakersAnnounced: false },
+    brief: { cls: 'brief t-security', name: 'The Briefing', when: 'Thu 4 Feb · 09:30 GMT', date: '2027-02-04', title: 'The critical role of telcos in defence', href: 'briefing-defence.html', cta: 'Register free', topic: 'Security', sponsor: 'Red Hat', speakersAnnounced: true },
     tif: { cls: 'tif', name: 'Telecoms in Focus', when: 'Thu 10 Dec · Online', date: '2026-12-10', title: '2026 in focus, 2027 and beyond', href: 'events.html', cta: 'Register' }
   };
   // Briefing and Telecoms in Focus speakers, mixed
   const SP = [
-    ['brief', 'Djordje S. Radovic', 'Core Network and Services Director', 'Telekom Srbija', '2026/09/Djordje-S.-Radovic-1024x1024.jpg', 'Gives the operator keynote on how telcos support defence.'], ['brief', 'Eva Apesteguia', 'Senior Director, Cyber Marketing', 'Allot', '2026/08/Eva-Apesteguia-150x150.jpg', 'Joins the vendor conversation on critical communications for defence.'], ['brief', 'Annie Turner', 'Contributing Editor', 'Mobile Europe', '2025/12/annie-square.jpg', 'Opens the Briefing and hosts the discussion.', 'Host']
+    ['brief', 'Marina Koytcheva', 'Research Director', 'STL Partners', '2026/12/Marina-Koytcheva-300x300.jpg', 'Moderates the panel on how telecoms can better support defence.', 'Moderator'],
+    ['brief', 'Pascal Saubion', 'Defence &amp; Security Advisor', 'Orange Business', '2026/12/Pascal-Saubion-1-300x300.jpeg', 'Joins the panel on what defence needs from operators, in normal times and in a crisis.'],
+    ['brief', 'Jaakko Wallenius', 'VP Resilience and Defence', 'Elisa', '2026/12/Jaakko-Wallenius-300x300.jpg', 'Joins the panel on keeping critical communications running when networks come under attack.'],
+    ['brief', 'Annie Turner', 'Contributing Editor', 'Mobile Europe', '2025/12/annie-square.jpg', 'Opens the Briefing and hosts the discussion.', 'Host']
   ];
   // date each speaker was added to the event (will come from the event record); New = added in the last 14 days, shown first
-  const ADDED = { 'Nektaria Efthymiou': '2026-11-19' };
+  const ADDED = { 'Marina Koytcheva': '2026-12-15', 'Pascal Saubion': '2026-12-15', 'Jaakko Wallenius': '2026-12-15' };
   const isNew = n => ADDED[n] && (new Date() - new Date(ADDED[n] + 'T00:00:00')) / 864e5 < 14;
   SP.sort((x, y) => isNew(y[1]) - isNew(x[1]));
   const count = date => { const d = Math.max(0, Math.ceil((new Date(date + 'T09:00:00') - new Date()) / 864e5)); return d === 0 ? 'On stage <b>today</b>' : `On stage in <b>${d}</b> day${d === 1 ? '' : 's'}`; };

@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'me-redesign-d2g'
 OUT = ROOT / 'me-redesign-d4'
-VER = 'd4a2'
+VER = 'd4a4'
 
 if OUT.exists():
     shutil.rmtree(OUT)
@@ -142,6 +142,47 @@ hold = r"""  // holding slide: shown first while the next Briefing has no speake
 t = t.replace(old_out, hold + "  document.getElementById('sn-grid').innerHTML = HOLD + SP.map(", 1)
 hp.write_text(t)
 
+# ---------- 4 Feb Briefing: speakers as announced on the live page (15 Dec 2026) ----------
+import d3_next_briefing as nbm
+spk = nbm.spk
+SPK_ROWS = {
+    # operator keynote and vendor conversation: no names announced yet
+    '09:35': '<div class="spk-row">' + spk('', 'Speaker to be confirmed', '', '') + '</div>',
+    '10:05': '<div class="spk-row">' + spk('', 'Speakers to be confirmed', '', '') + '</div>',
+    '10:35': '<div class="spk-row grid">'
+             + spk('2026/12/Marina-Koytcheva-300x300.jpg', 'Marina Koytcheva', 'Research Director', 'STL Partners', 'Moderator')
+             + spk('2026/12/Pascal-Saubion-1-300x300.jpeg', 'Pascal Saubion', 'Defence &amp; Security Advisor', 'Orange Business')
+             + spk('2026/12/Jaakko-Wallenius-300x300.jpg', 'Jaakko Wallenius', 'VP Resilience and Defence', 'Elisa')
+             + spk('', 'More speakers to be confirmed', '', '') + '</div>',
+}
+bd = OUT / 'briefing-defence.html'
+t = bd.read_text()
+for tm, row in SPK_ROWS.items():
+    t, k = re.subn(r'(<div class="ag-time">' + tm + r' \|.*?)<div class="spk-row[^"]*">.*?</div>\s*</article>',
+                   lambda m: m.group(1) + row + '\n        </article>', t, count=1, flags=re.S)
+    assert k == 1, tm
+assert 'Radovic' not in t and 'Catherine' not in t and 'Apesteguia' not in t
+bd.write_text(t)
+
+# homepage Speaking next: the announced panel (marked New) plus the host; no holding slide now speakers are out
+t = hp.read_text()
+t, k = re.subn(r"const SP = \[.*?\n  \];", """const SP = [
+    ['brief', 'Marina Koytcheva', 'Research Director', 'STL Partners', '2026/12/Marina-Koytcheva-300x300.jpg', 'Moderates the panel on how telecoms can better support defence.', 'Moderator'],
+    ['brief', 'Pascal Saubion', 'Defence &amp; Security Advisor', 'Orange Business', '2026/12/Pascal-Saubion-1-300x300.jpeg', 'Joins the panel on what defence needs from operators, in normal times and in a crisis.'],
+    ['brief', 'Jaakko Wallenius', 'VP Resilience and Defence', 'Elisa', '2026/12/Jaakko-Wallenius-300x300.jpg', 'Joins the panel on keeping critical communications running when networks come under attack.'],
+    ['brief', 'Annie Turner', 'Contributing Editor', 'Mobile Europe', '2025/12/annie-square.jpg', 'Opens the Briefing and hosts the discussion.', 'Host']
+  ];""", t, count=1, flags=re.S)
+assert k == 1
+t = t.replace("const ADDED = { 'Nektaria Efthymiou': '2026-11-19' };",
+              "const ADDED = { 'Marina Koytcheva': '2026-12-15', 'Pascal Saubion': '2026-12-15', 'Jaakko Wallenius': '2026-12-15' };", 1)
+assert "'Jaakko Wallenius': '2026-12-15'" in t
+t = t.replace("sponsor: 'Red Hat', speakersAnnounced: false }", "sponsor: 'Red Hat', speakersAnnounced: true }", 1)
+# the speaker highlights take the event's topic colour (Security) instead of the old AI pink
+t = t.replace("brief: { cls: 'brief',", "brief: { cls: 'brief t-security',", 1)
+assert "cls: 'brief t-security'" in t
+assert 'speakersAnnounced: true' in t
+hp.write_text(t)
+
 # ---------- mockup bar: D4 in the version switch ----------
 js = JS.read_text()
 js = js.replace('<option value="me-redesign-d3">D3</option></select>', '<option value="me-redesign-d3">D3</option><option value="me-redesign-d4">D4</option></select>', 1)
@@ -179,6 +220,11 @@ CSS = """
 .d4 .stk-me .mh-sq{width:38px;height:38px;font-size:8.6px;padding:0 0 3px 4px}
 .d4 .foot-logo .mh-sq{width:64px;height:64px;font-size:14.5px;padding:0 0 6px 6px}
 @media (max-width:760px){.d4 .stk-me .mh-sq{width:32px;height:32px;font-size:7.2px;padding:0 0 3px 3px}}
+/* Security topic colour #919AA2 (event page band and homepage speaker highlights); dark text on it for legibility */
+.d4 .t-security{--tc:#919aa2;--tc2:#6b727a}
+.d4.t-security .ev-head{background:#919aa2!important;box-shadow:0 0 0 100vmax #919aa2!important}
+.d4 .sn.brief[class*=" t-"] :is(.sn-count,.sn-tag){background:var(--tc);color:#0b1022}
+.d4 .sn.brief[class*=" t-"] .sn-evbox .sn-ev{color:var(--tc)}
 /* Homepage: holding slide for the next Briefing (before speakers are announced) - spans the visible width */
 .d4 .sn-grid > .sn-hold{grid-column:span 2;display:flex;align-items:center;padding:34px 40px;min-height:250px}
 @media (max-width:1100px){.d4 .sn-grid > .sn-hold{grid-column:span 1;padding:24px}}
