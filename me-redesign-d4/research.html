@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Independent Research – Mobile Europe D4 mockup</title>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto+Condensed:wght@400;500;600;700;900&family=Roboto:wght@400;500;600;700;800&family=Roboto+Slab:wght@500;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=d4a40">
+<link rel="stylesheet" href="styles.css?v=d4a60">
 <style>
 .r-intro{background:var(--res-soft);padding:30px 0}
 .r-intro p{font:500 22px/1.4 var(--body);max-width:880px;letter-spacing:-.01em}
@@ -22,8 +22,8 @@
 .r-latest .acts{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
 .thanks{font:600 10.5px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:16px}
 .rf{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
-.rf a{font:600 12px var(--body);letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border-radius:20px;border:1px solid var(--line)}
-.rf a.on{background:var(--res);color:#fff;border-color:var(--res)}
+.rf :is(a,button){background:none;color:inherit;cursor:pointer;font:600 12px var(--body);letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border-radius:20px;border:1px solid var(--line)}
+.rf :is(a,button).on{background:var(--res);color:#fff;border-color:var(--res)}
 .rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 26px}
 .rgrid .res-item p{font-size:13.5px;color:var(--ink2);margin-top:6px}
 .analysts{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
@@ -86,19 +86,19 @@
       <h1>OSS: Why trusted data matters as a catalyst for AI modernisation</h1>
       <p>Operators want to make greater use of AI, which makes modernising their OSS more important than ever. Moving from complex legacy systems to AI-native operations can be a puzzle. This report explains why OSS modernisation matters and what operators need to do to make AI-native operations a reality.</p>
       <div class="meta"><img src="https://www.mobileeurope.co.uk/wp-content/uploads/2026/10/Dawn.jpg" alt=""><div><b>Dawn Bushaus</b><span>Telecoms Analyst</span></div></div>
-            <div class="thanks">With thanks to our sponsor · Blue Planet</div>
+            <div class="rl-foot"><span class="rl-go" aria-hidden="true"><span class="go-txt">Download the report</span><span class="go">→</span></span></div>
     </div>
   </a>
 
   <div class="sh res"><h2>All reports</h2></div>
-  <div class="rf"><a class="on">All</a><a>AI &amp; Automation</a><a>5G</a><a>OSS/BSS</a><a>Private networks</a><a>Assurance</a><a>Location</a></div>
+  <div class="rf" role="group" aria-label="Filter reports by topic"><button type="button" class="on" data-f="" aria-pressed="true">All</button><button type="button" data-f="ai" aria-pressed="false">AI &amp; Automation</button><button type="button" data-f="5g" aria-pressed="false">5G</button><button type="button" data-f="oss" aria-pressed="false">OSS/BSS</button><button type="button" data-f="private" aria-pressed="false">Private networks</button><button type="button" data-f="assurance" aria-pressed="false">Assurance</button><button type="button" data-f="location" aria-pressed="false">Location</button></div>
   <div class="rgrid">
-    <a class="res-item" href="#"><div class="cover"><img src="https://www.mobileeurope.co.uk/wp-content/uploads/2026/03/ME-Report-Celfocus26-COVER.jpg" alt=""></div><h3>Agentic AI: Achieving autonomous network operations</h3><div class="by">Sue Tabbitt · With thanks to Celfocus</div><p>How orchestrated, agentic AI systems will reason, plan and act across complex network workflows.</p><span class="cta">More info and register →</span></a>
-    <a class="res-item" href="#"><div class="cover"><img src="https://www.mobileeurope.co.uk/wp-content/uploads/2026/03/ME-Report-Druid-COVER-v1.jpg" alt=""></div><h3>Solving the profit puzzle of P5G networks</h3><div class="by">Dawn Bushaus · With thanks to Druid</div><p>Why private 5G captures so little of the value it underpins, and how providers can turn it into a sustainable business.</p><span class="cta">More info and register →</span></a>
-    <a class="res-item" href="#"><div class="cover"><img src="https://www.mobileeurope.co.uk/wp-content/uploads/2025/11/ME-Report-Automation-Mavenir-COVER-tint_v1-1024x724.gif" alt=""></div><h3>AN + AI: Change telecoms’ future</h3><div class="by">Sue Tabbitt · With thanks to Mavenir</div><p>The latest developments in automated networks, and whether it will be different this time.</p><span class="cta">More info and register →</span></a>
-    <a class="res-item" href="#"><div class="cover"><img src="https://www.mobileeurope.co.uk/wp-content/uploads/2025/09/ME-Report-Anristu-cover-tint-1-1024x724.jpg" alt=""></div><h3>Network assurance: Action insights with automation</h3><div class="by">Dawn Bushaus · With thanks to Anritsu</div><p>The future of network and service assurance, and the need for end-to-end observability.</p><span class="cta">More info and register →</span></a>
-    <a class="res-item" href="#"><div class="cover"><img src="https://www.mobileeurope.co.uk/wp-content/uploads/2025/06/ME-Report-SS8-COVER-TINT-v2-1024x724.jpg" alt=""></div><h3>Advancing location intelligence for emergency services in Europe</h3><div class="by">Annie Turner · With thanks to SS8</div><p>How location-based information is being used in Europe’s emergency services.</p><span class="cta">More info and register →</span></a>
-    <a class="res-item" href="#"><div class="cover"><img src="https://www.mobileeurope.co.uk/wp-content/uploads/2025/02/ME-Report-5GAdvanced-COVER-tint-v1.jpg" alt=""></div><h3>5G Advanced: Will 5G’s second wave deliver value?</h3><div class="by">Anne Morris · With thanks to Ericsson</div><p>The steps operators are taking to monetise 5G networks using the “next wave”.</p><span class="cta">More info and register →</span></a>
+    <a class="res-item" href="#" data-t="ai"><div class="cover"><img src="https://www.mobileeurope.co.uk/wp-content/uploads/2026/03/ME-Report-Celfocus26-COVER.jpg" alt=""></div><h3>Agentic AI: Achieving autonomous network operations</h3><div class="by">Sue Tabbitt · With thanks to Celfocus</div><p>How orchestrated, agentic AI systems will reason, plan and act across complex network workflows.</p><span class="cta">Download report →</span></a>
+    <a class="res-item" href="#" data-t="private 5g"><div class="cover"><img src="https://www.mobileeurope.co.uk/wp-content/uploads/2026/03/ME-Report-Druid-COVER-v1.jpg" alt=""></div><h3>Solving the profit puzzle of P5G networks</h3><div class="by">Dawn Bushaus · With thanks to Druid</div><p>Why private 5G captures so little of the value it underpins, and how providers can turn it into a sustainable business.</p><span class="cta">Download report →</span></a>
+    <a class="res-item" href="#" data-t="ai"><div class="cover"><img src="https://www.mobileeurope.co.uk/wp-content/uploads/2025/11/ME-Report-Automation-Mavenir-COVER-tint_v1-1024x724.gif" alt=""></div><h3>AN + AI: Change telecoms’ future</h3><div class="by">Sue Tabbitt · With thanks to Mavenir</div><p>The latest developments in automated networks, and whether it will be different this time.</p><span class="cta">Download report →</span></a>
+    <a class="res-item" href="#" data-t="assurance oss ai"><div class="cover"><img src="https://www.mobileeurope.co.uk/wp-content/uploads/2025/09/ME-Report-Anristu-cover-tint-1-1024x724.jpg" alt=""></div><h3>Network assurance: Action insights with automation</h3><div class="by">Dawn Bushaus · With thanks to Anritsu</div><p>The future of network and service assurance, and the need for end-to-end observability.</p><span class="cta">Download report →</span></a>
+    <a class="res-item" href="#" data-t="location"><div class="cover"><img src="https://www.mobileeurope.co.uk/wp-content/uploads/2025/06/ME-Report-SS8-COVER-TINT-v2-1024x724.jpg" alt=""></div><h3>Advancing location intelligence for emergency services in Europe</h3><div class="by">Annie Turner · With thanks to SS8</div><p>How location-based information is being used in Europe’s emergency services.</p><span class="cta">Download report →</span></a>
+    <a class="res-item" href="#" data-t="5g"><div class="cover"><img src="https://www.mobileeurope.co.uk/wp-content/uploads/2025/02/ME-Report-5GAdvanced-COVER-tint-v1.jpg" alt=""></div><h3>5G Advanced: Will 5G’s second wave deliver value?</h3><div class="by">Anne Morris · With thanks to Ericsson</div><p>The steps operators are taking to monetise 5G networks using the “next wave”.</p><span class="cta">Download report →</span></a>
   </div>
 
   <a class="xsell has-anno" href="the-briefing.html">
@@ -122,7 +122,7 @@
 </main>
 
 <div id="site-footer"></div>
-<script src="shared.js?v=d4a40"></script>
+<script src="shared.js?v=d4a60"></script>
 <script>
 (function () {
   document.getElementById('cv-menu').addEventListener('click', () => document.querySelector('.mast .burger').click());
@@ -133,6 +133,17 @@
   if (m) { const l = document.querySelector('.cv-login'); l.textContent = 'Hi, ' + m.first; l.setAttribute('href', 'members.html'); l.removeAttribute('data-login'); }
   // phones: scroll the tab row so the selected tab is in view
   const on = document.querySelector('.cv-up a.on'); if (on) on.parentElement.scrollLeft = on.offsetLeft - 16;
+})();
+</script>
+<script>
+(function () {
+  const rf = document.querySelector('.rf'); if (!rf) return;
+  rf.addEventListener('click', e => {
+    const b = e.target.closest('button[data-f]'); if (!b) return;
+    rf.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+    const f = b.dataset.f;
+    document.querySelectorAll('.rgrid .res-item').forEach(a => { a.hidden = !!f && !(a.dataset.t || '').split(' ').includes(f); });
+  });
 })();
 </script>
 </body>

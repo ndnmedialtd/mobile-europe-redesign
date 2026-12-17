@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'me-redesign-d2g'
 OUT = ROOT / 'me-redesign-d4'
-VER = 'd4a40'
+VER = 'd4a60'
 
 if OUT.exists():
     shutil.rmtree(OUT)
@@ -249,7 +249,7 @@ ar.write_text(t)
 # ---------- The Briefing page: circle arrow at the right of the main Briefing's white sponsor bar, like the rows below (17 Dec 2026) ----------
 tb = OUT / 'the-briefing.html'
 t = tb.read_text()
-t, k = re.subn(r'(<div class="sp">Sponsored by <img [^>]*>)(</div>)', r'\1<span class="go" aria-hidden="true">→</span>\2', t, count=1)
+t, k = re.subn(r'(<div class="sp">Sponsored by <img [^>]*>)(</div>)', r'\1<span class="go-txt" aria-hidden="true">Register to attend</span><span class="go" aria-hidden="true">→</span>\2', t, count=1)
 assert k == 1
 tb.write_text(t)
 
@@ -257,6 +257,81 @@ tb.write_text(t)
 t = hp.read_text()
 t = t.replace('<div class="sh"><h2>Downloads</h2><a href="white-papers.html">All downloads</a></div>', f'<div class="sh"><h2>Whitepapers</h2><a href="{WP_LINK}">All whitepapers</a></div>', 1)
 assert '<h2>Downloads</h2>' not in t
+hp.write_text(t)
+
+# ---------- homepage hero: headline text on its own layer so the next line's white box can't clip descenders (17 Dec 2026) ----------
+t = hp.read_text()
+t, k = re.subn(r'(<span class="cv-head">.*?<b><span>)(.*?)(</span></b>)', r'\1<i class="cv-ht">\2</i>\3', t, flags=re.S)
+assert k == 3, k
+hp.write_text(t)
+
+# ---------- The Briefing page: featured event - times move up into the caps line, date on its own, bigger (17 Dec 2026) ----------
+t = tb.read_text()
+old = '<div class="lbl"><span>Our next Briefing · Live online</span><span>Security</span></div>\n        <div class="when">Thursday 4 February 2027 · 09:30–11:30 GMT</div>'
+assert t.count(old) == 1
+t = t.replace(old, '<div class="lbl"><span>Our next Briefing · Live online · 09:30–11:30 GMT</span><span>Security</span></div>\n        <div class="when">Thursday 4 February 2027</div>')
+tb.write_text(t)
+
+# ---------- Briefing event pages: times move up into the caps line, date on its own, bigger (17 Dec 2026) ----------
+for f in ('briefing-defence.html', 'briefing-event.html'):
+    ep = OUT / f
+    t = ep.read_text()
+    t, k = re.subn(r'(<div class="lbl">)([^<]*)(</div>\s*<div class="when">)([^<]*?) · ([^<]*)(</div>)', r'\1\2 · \5\3\4\6', t, count=1)
+    assert k == 1, f
+    ep.write_text(t)
+
+# ---------- Research page: featured report gets the Briefing-style circle arrow, bottom right, with a rollover label (17 Dec 2026) ----------
+rp_ = OUT / 'research.html'
+t = rp_.read_text()
+t, k = re.subn(r'(<a class="r-latest[^"]*rl-card"[^>]*>.*?)(<div class="thanks">[^<]*</div>)', r'\1<div class="rl-foot"><span class="rl-go" aria-hidden="true"><span class="go-txt">Download the report</span><span class="go">→</span></span></div>', t, count=1, flags=re.S)
+assert k == 1
+rp_.write_text(t)
+
+# ---------- Videos page: "Watch video →" under each card, shown on rollover (17 Dec 2026) ----------
+vp = OUT / 'videos.html'
+t = vp.read_text()
+t, k = re.subn(r'(<a class="vid-card"[^>]*>.*?</h3>)(</a>)', r'\1<span class="vid-dl">Watch video →</span>\2', t, flags=re.S)
+assert k > 3, k
+vp.write_text(t)
+
+# ---------- Research page: report cards say "Download report →" (shown on rollover); topic filter works (17 Dec 2026) ----------
+t = rp_.read_text()
+n = t.count('<span class="cta">More info and register →</span>')
+assert n == 6, n
+t = t.replace('<span class="cta">More info and register →</span>', '<span class="cta">Download report →</span>')
+TOPICS = {'Agentic AI: Achieving': 'ai', 'Solving the profit puzzle': 'private 5g', 'AN + AI:': 'ai', 'Network assurance:': 'assurance oss ai', 'Advancing location intelligence': 'location', '5G Advanced:': '5g'}
+for title, tp in TOPICS.items():
+    t, k = re.subn(r'<a class="res-item" href="#">(<div class="cover">(?:(?!</a>).)*?<h3>' + re.escape(title) + ')', lambda m: f'<a class="res-item" href="#" data-t="{tp}">' + m.group(1), t, count=1, flags=re.S)
+    assert k == 1, title
+old_rf = '<div class="rf"><a class="on">All</a><a>AI &amp; Automation</a><a>5G</a><a>OSS/BSS</a><a>Private networks</a><a>Assurance</a><a>Location</a></div>'
+assert t.count(old_rf) == 1
+t = t.replace(old_rf, '<div class="rf" role="group" aria-label="Filter reports by topic"><button type="button" class="on" data-f="" aria-pressed="true">All</button><button type="button" data-f="ai" aria-pressed="false">AI &amp; Automation</button><button type="button" data-f="5g" aria-pressed="false">5G</button><button type="button" data-f="oss" aria-pressed="false">OSS/BSS</button><button type="button" data-f="private" aria-pressed="false">Private networks</button><button type="button" data-f="assurance" aria-pressed="false">Assurance</button><button type="button" data-f="location" aria-pressed="false">Location</button></div>')
+t = t.replace('</body>', """<script>
+(function () {
+  const rf = document.querySelector('.rf'); if (!rf) return;
+  rf.addEventListener('click', e => {
+    const b = e.target.closest('button[data-f]'); if (!b) return;
+    rf.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+    const f = b.dataset.f;
+    document.querySelectorAll('.rgrid .res-item').forEach(a => { a.hidden = !!f && !(a.dataset.t || '').split(' ').includes(f); });
+  });
+})();
+</script>
+</body>""", 1)
+t = t.replace('.rf a{font:', '.rf :is(a,button){background:none;color:inherit;cursor:pointer;font:').replace('.rf a.on{', '.rf :is(a,button).on{')
+assert '.rf :is(a,button).on{' in t
+rp_.write_text(t)
+
+# ---------- homepage: blue action link under cards, shown on rollover - whitepapers, videos, research, events (17 Dec 2026) ----------
+t = hp.read_text()
+t, k = re.subn(r'(<div class="wp3[^"]*">)(.*?)(</div>\s*</div>|</div></div>)', lambda m: m.group(1) + re.sub(r'(<div class="spon">[^<]*</div>)(</a>)', r'\1<span class="wp-dl">Download free →</span>\2', m.group(2)) + m.group(3), t, count=1, flags=re.S)
+assert k == 1 and t.count('<span class="wp-dl">') >= 3, t.count('<span class="wp-dl">')
+t, k = re.subn(r'(<a class="vid-card"[^>]*>.*?</h3>)(</a>)', r'\1<span class="vid-dl">Watch video →</span>\2', t, flags=re.S)
+assert k >= 2, k
+t = t.replace('<span class="cta">Download free →</span>', '<span class="cta">Download report →</span>', 1)
+t, k = re.subn(r'(<a class="res-item" href="research.html">.*?<div class="by">[^<]*</div>)(</a>)', r'\1<span class="cta">Download report →</span>\2', t, flags=re.S)
+assert k == 2, k
+t = t.replace('<span class="evx-go">View detail</span>', '<span class="evx-go">View detail →</span>')
 hp.write_text(t)
 
 # ---------- mockup bar: D4 in the version switch ----------
@@ -400,39 +475,98 @@ CSS = """
 .d4 .cats a.on,.d4 .cats a.on:hover{background:none!important;color:#fff!important;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 /* 17 Dec: no underlines on rollover anywhere - headlines and links go red instead (user may revert).
    The selected filter tag keeps its underline (it marks the current page, not a hover). Briefing cards just lift. */
-.d4 :is(a,button,.cv-slide,.bm-art,.rl-card,.txt,.sn2):hover,.d4 :is(a,button,.cv-slide,.bm-art,.rl-card,.txt,.sn2):hover *{text-decoration:none!important}
+.d4 :is(a,button,.cv-slide,.bm-art,.txt,.sn2):hover,.d4 :is(a,button,.cv-slide,.bm-art,.txt,.sn2):hover *{text-decoration:none!important}
 .d4 .cats a.on{text-decoration:underline!important}
 .d4 .bm-art:hover .bm-txt,.d4[data-page="res"] .an a:hover,.d4 .art .crumb a:hover,.d4 .tri-login:hover{color:var(--me)!important}
 /* 17 Dec: article tag row drops its first tag - it is the section (News, Insights...) already shown in red above the headline */
 .d4 .art-tags a:first-child{display:none}
 /* 17 Dec: red rollover on the remaining headlines on light backgrounds; lighter red on the black video hero */
-.d4 :is(.res-item:hover h3,.side-rep:hover b,a.ev:hover h3,.ev-card:hover h3,.bm-ev h3 a:hover,.btn-blue :is(.hx-lead,.lead-big) .txt:hover :is(h2,h3)){color:var(--ink)!important}
+.d4 :is(.side-rep:hover b,a.ev:hover h3,.ev-card:hover h3,.bm-ev h3 a:hover,.btn-blue :is(.hx-lead,.lead-big) .txt:hover :is(h2,h3)){color:var(--ink)!important}
 /* 17 Dec: thin black arrow slides in after the last word of a headline on rollover - homepage hero and every headline on a light background */
-.d4 .cv-slide .cv-head b span::after,.d4 :is(.card h3,.rows a h3,.vid-card h3,.wp-card h3,.res-item h3,.ev-card h3,a.ev h3,.top-story h2,.lead-main h1,.hx-lead h3,.side-rep b,.lead-big h2,.is-lead b,.is-more b,.latest-box a b,.rec b,.read b,.q-item > span > b,.evx-card h3,.rl-card h1,.wp3 a h3)::after{content:"";display:inline-block;width:.8em;height:.5em;margin:0 -1.05em 0 .25em;vertical-align:.06em;opacity:0;transform:translateX(-.35em);
+.d4 .cv-slide .cv-head b span::after,.d4 :is(.card h3,.rows a h3,.ev-card h3,a.ev h3,.top-story h2,.lead-main h1,.hx-lead h3,.side-rep b,.lead-big h2,.is-lead b,.is-more b,.latest-box a b,.rec b,.read b,.q-item > span > b)::after{content:"";display:inline-block;width:.8em;height:.5em;margin:0 -1.05em 0 .25em;vertical-align:.06em;opacity:0;transform:translateX(-.35em);
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 16' fill='none' stroke='%23141414' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 8h23M17 1l7 7-7 7'/%3E%3C/svg%3E") left center/contain no-repeat;
   transition:opacity .2s ease,transform .2s ease}
-.d4 .cv-slide:is(:hover,:focus-visible) .cv-head b span::after,.d4 :is(.card,.rows a,.vid-card,.wp-card,.res-item,.ev-card,a.ev,.top-story,.lead-main,.hx-lead,.side-rep,.lead-big,.is-lead,.is-more,.latest-box a,.rec,.read,.q-item,.evx-card,.rl-card,.wp3 a):is(:hover,:focus-visible) :is(.card h3,.rows a h3,.vid-card h3,.wp-card h3,.res-item h3,.ev-card h3,a.ev h3,.top-story h2,.lead-main h1,.hx-lead h3,.side-rep b,.lead-big h2,.is-lead b,.is-more b,.latest-box a b,.rec b,.read b,.q-item > span > b,.evx-card h3,.rl-card h1,.wp3 a h3)::after{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.d4 .cv-slide .cv-head b span::after,.d4 :is(.card h3,.rows a h3,.vid-card h3,.wp-card h3,.res-item h3,.ev-card h3,a.ev h3,.top-story h2,.lead-main h1,.hx-lead h3,.side-rep b,.lead-big h2,.is-lead b,.is-more b,.latest-box a b,.rec b,.read b,.q-item > span > b,.evx-card h3,.rl-card h1,.wp3 a h3)::after{transition:none}}
+.d4 .cv-slide:is(:hover,:focus-visible) .cv-head b span::after,.d4 :is(.card,.rows a,.ev-card,a.ev,.top-story,.lead-main,.hx-lead,.side-rep,.lead-big,.is-lead,.is-more,.latest-box a,.rec,.read,.q-item,.evx-card):is(:hover,:focus-visible) :is(.card h3,.rows a h3,.ev-card h3,a.ev h3,.top-story h2,.lead-main h1,.hx-lead h3,.side-rep b,.lead-big h2,.is-lead b,.is-more b,.latest-box a b,.rec b,.read b,.q-item > span > b)::after{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.d4 .cv-slide .cv-head b span::after,.d4 :is(.card h3,.rows a h3,.ev-card h3,a.ev h3,.top-story h2,.lead-main h1,.hx-lead h3,.side-rep b,.lead-big h2,.is-lead b,.is-more b,.latest-box a b,.rec b,.read b,.q-item > span > b)::after{transition:none}}
 /* 17 Dec: The Briefing page - circle arrow in the main Briefing's white sponsor bar, same as the rows below; fills black on rollover */
 .d4 .bl-next .sp .go{margin-left:auto;width:44px;height:44px;border-radius:50%;border:1.5px solid #dcdcd8;display:grid;place-items:center;font:400 18px/1 var(--body);letter-spacing:0;color:var(--ink);transition:background .2s,color .2s,border-color .2s}
 .d4 .bl-next:is(:hover,:focus-visible) .sp .go{background:var(--ink);border-color:var(--ink);color:#fff}
 @media (max-width:760px){.d4 .bl-next .sp .go{display:none}}
 /* 17 Dec: headlines stay black on rollover site-wide (no red) - the arrow and the image zoom are the change */
-.d4 .cv-slide:hover .cv-head b,.d4 .cv-slide:hover .cv-head b span,.d4 :is(.card h3,.rows a h3,.vid-card h3,.wp-card h3,.res-item h3,.ev-card h3,a.ev h3,.top-story h2,.lead-main h1,.hx-lead h3,.side-rep b,.lead-big h2,.is-lead b,.is-more b,.latest-box a b,.rec b,.read b,.q-item > span > b,.evx-card h3,.rl-card h1,.wp3 a h3){color:var(--ink)!important}
+.d4 .cv-slide:hover .cv-head b,.d4 .cv-slide:hover .cv-head b span,.d4 :is(.card h3,.rows a h3,.ev-card h3,a.ev h3,.top-story h2,.lead-main h1,.hx-lead h3,.side-rep b,.lead-big h2,.is-lead b,.is-more b,.latest-box a b,.rec b,.read b,.q-item > span > b){color:var(--ink)!important}
 /* 17 Dec: site-wide - every linked headline on a light background stays black and gets the arrow; not the dark Briefing cards */
-.d4 a:not(.sn,.nb-card,.bl-next,.xsell) h3{color:var(--ink)!important}
-.d4 a:not(.sn,.nb-card,.bl-next,.xsell) h3::after{content:"";display:inline-block;width:.8em;height:.5em;margin:0 -1.05em 0 .25em;vertical-align:.06em;opacity:0;transform:translateX(-.35em);
+.d4 a:not(.sn,.nb-card,.bl-next,.xsell,.wp-card,.vid-card,.res-item,.evx-card):not(.wp3 a) h3{color:var(--ink)!important}
+.d4 a:not(.sn,.nb-card,.bl-next,.xsell,.wp-card,.vid-card,.res-item,.evx-card):not(.wp3 a) h3::after{content:"";display:inline-block;width:.8em;height:.5em;margin:0 -1.05em 0 .25em;vertical-align:.06em;opacity:0;transform:translateX(-.35em);
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 16' fill='none' stroke='%23141414' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 8h23M17 1l7 7-7 7'/%3E%3C/svg%3E") left center/contain no-repeat;
   transition:opacity .2s ease,transform .2s ease}
-.d4 a:not(.sn,.nb-card,.bl-next,.xsell):is(:hover,:focus-visible) h3::after{opacity:1;transform:none}
+.d4 a:not(.sn,.nb-card,.bl-next,.xsell,.wp-card,.vid-card,.res-item,.evx-card):not(.wp3 a):is(:hover,:focus-visible) h3::after{opacity:1;transform:none}
 /* 17 Dec: homepage hero - the arrow sits inside the white headline box (takes its own space, no overhang) */
-.d4 .cv-slide .cv-head b span::after{margin-right:0}
+.d4 .cv-slide .cv-head b span::after{width:0;margin:0;transition:width .2s ease,margin .2s ease,opacity .2s ease,transform .2s ease}
+.d4 .cv-slide:is(:hover,:focus-visible) .cv-head b span::after{width:.8em;margin-left:.25em}
+.d4 .cv-head .cv-ht{position:relative;font-style:normal}
 /* 17 Dec: Research page latest report - cover sits straight, grows slightly on rollover */
 .d4 .rl-card .cover{transform:none!important;transition:transform .25s ease,box-shadow .25s ease}
 .d4 .rl-card:is(:hover,:focus-visible) .cover{transform:scale(1.04)!important;box-shadow:0 2px 4px rgba(0,0,0,.08),0 14px 32px rgba(0,0,0,.14)}
 @media (prefers-reduced-motion:reduce){.d4 .rl-card .cover{transition:none}}
 /* 17 Dec: Briefing blue header with only the intro line (Previous Briefings etc.) - less blue under the text */
 .d4 .bl-top:not(:has(.bl-next)){padding-bottom:24px}
+/* 17 Dec: channel category pages - main story text centred against the photo, like the News page lead */
+@media (min-width:761px){.d4 .lead-big{align-items:center}}
+/* 17 Dec: The Briefing page featured event - bigger date (times now in the caps line above) */
+.d4 .bl-next .when{font-size:30px;line-height:1.15;margin-top:14px}
+@media (max-width:760px){.d4 .bl-next .when{font-size:23px}}
+/* 17 Dec: featured event + event pages - more space between the bigger date and the headline */
+.d4 .bl-next h1{margin-top:18px}
+.d4 .ev-head .when{font-size:32px;line-height:1.15;margin-top:12px}
+.d4 .ev-head h1{margin-top:18px}
+@media (max-width:760px){.d4 .ev-head .when{font-size:23px}.d4 .bl-next h1,.d4 .ev-head h1{margin-top:10px}}
+/* 17 Dec: featured event - "Register to attend" slides in to the left of the circle arrow on rollover */
+.d4 .bl-next .sp .go-txt{margin-left:auto;font:700 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);opacity:0;transform:translateX(8px);transition:opacity .2s ease,transform .2s ease}
+.d4 .bl-next .sp .go-txt + .go{margin-left:0}
+.d4 .bl-next:is(:hover,:focus-visible) .sp .go-txt{opacity:1;transform:none}
+@media (max-width:760px){.d4 .bl-next .sp .go-txt{display:none}}
+/* 17 Dec: Research page featured report - circle arrow bottom right of the white box, label slides in on rollover (same approach as the featured Briefing) */
+.d4 .rl-foot{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap}
+.d4 .rl-foot{margin-top:20px}.d4 .rl-foot .thanks{margin:0 auto 0 0}
+.d4 .rl-go{display:flex;align-items:center;gap:14px;margin-left:auto}
+.d4 .rl-go .go{width:44px;height:44px;border-radius:50%;border:1.5px solid #dcdcd8;display:grid;place-items:center;font:400 18px/1 var(--body);color:var(--ink);transition:background .2s,color .2s,border-color .2s}
+.d4 .rl-go .go-txt{font:700 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);opacity:0;transform:translateX(8px);transition:opacity .2s ease,transform .2s ease}
+.d4 .rl-card:is(:hover,:focus-visible) .rl-go .go{background:var(--ink);border-color:var(--ink);color:#fff}
+.d4 .rl-card:is(:hover,:focus-visible) .rl-go .go-txt{opacity:1;transform:none}
+@media (max-width:760px){.d4 .rl-go{display:none}}
+/* 17 Dec: Research featured report - more space above the headline; rollover label and arrow in the action blue */
+.d4 .rl-card h1{margin-top:16px}
+.d4 .rl-card:is(:hover,:focus-visible) .rl-go .go{background:#1f5fd6;border-color:#1f5fd6;color:#fff}
+.d4 .rl-go .go-txt{color:#1f5fd6}
+/* 17 Dec: featured Briefing matches the featured report - rollover label and filled arrow in the action blue */
+.d4 .bl-next:is(:hover,:focus-visible) .sp .go{background:#1f5fd6;border-color:#1f5fd6;color:#fff}
+.d4 .bl-next .sp .go-txt{color:#1f5fd6}
+/* 17 Dec: Whitepapers page cards - no arrow after the headline; "Download free →" only appears on rollover, in the action blue */
+.d4 .wp-card h3{color:var(--ink)!important}
+.d4 .wp-card .wp-dl{color:#1f5fd6!important;opacity:0;transform:translateX(-6px);transition:opacity .2s ease,transform .2s ease}
+.d4 .wp-card:is(:hover,:focus-visible) .wp-dl{opacity:1;transform:none}
+@media (hover:none){.d4 .wp-card .wp-dl{opacity:1;transform:none}}
+/* 17 Dec: video cards - no headline arrow, black headline; "Watch video →" slides in on rollover in the action blue (always on for touch) */
+.d4 .vid-card h3{color:var(--ink)!important}
+.d4 .vid-dl{display:block;margin-top:6px;font:700 12px/1.2 var(--body);color:#1f5fd6;opacity:0;transform:translateX(-6px);transition:opacity .2s ease,transform .2s ease}
+.d4 .vid-card:is(:hover,:focus-visible) .vid-dl{opacity:1;transform:none}
+@media (hover:none){.d4 .vid-dl{opacity:1;transform:none}}
+/* 17 Dec: Research report cards - no headline arrow, black headline; "Download report →" slides in on rollover in the action blue (always on for touch).
+   Topic filter pills are real buttons now */
+.d4 .res-item h3{color:var(--ink)!important}
+.d4[data-page="res"] .rgrid .res-item .cta{color:#1f5fd6!important;opacity:0;transform:translateX(-6px);transition:opacity .2s ease,transform .2s ease}
+.d4[data-page="res"] .res-item:is(:hover,:focus-visible) .cta{opacity:1;transform:none}
+@media (hover:none){.d4[data-page="res"] .res-item .cta{opacity:1;transform:none}}
+.d4 .res-item[hidden]{display:none!important}
+.d4 .rf{margin-bottom:18px}
+.d4 .rf button{font:600 12px var(--body);letter-spacing:.08em;line-height:normal;padding:7px 12px;border-radius:20px;border:1px solid var(--line);color:var(--ink);cursor:pointer}
+.d4 .rf button.on{background:var(--brief-navy);color:#fff;border-color:var(--brief-navy)}
+/* 17 Dec: homepage - whitepapers, videos, research and events cards: no headline arrow, black headline;
+   the action link ("Download free / Watch video / Download report / View detail →") slides in on rollover in the action blue (always on for touch) */
+.d4 :is(.wp3 a,.evx-card) h3{color:var(--ink)!important}
+.d4 :is(.wp3 a .wp-dl,.res-band .res-item .cta,.evx-card .evx-go){display:block;margin-top:6px;font:700 12px/1.2 var(--body)!important;letter-spacing:0!important;text-transform:none!important;color:#1f5fd6!important;opacity:0;transform:translateX(-6px);transition:opacity .2s ease,transform .2s ease}
+.d4 :is(.wp3 a:is(:hover,:focus-visible) .wp-dl,.res-band .res-item:is(:hover,:focus-visible) .cta,.evx-card:is(:hover,:focus-visible) .evx-go){opacity:1;transform:none}
+@media (hover:none){.d4 :is(.wp3 a .wp-dl,.res-band .res-item .cta,.evx-card .evx-go){opacity:1;transform:none}}
 /* Briefing card v2 (17 Dec): days label on the photo, rule + event title + grey caps line, no lozenge */
 .d4 .sn.sn2{grid-template-columns:165px 1fr;gap:26px;padding:22px 28px 22px 22px;border-radius:14px 0 14px 14px;background:linear-gradient(90deg,var(--tc) 0,var(--tc) 110px,var(--brief-navy) 260px) !important}
 .d4 .sn2 .sn-lead{min-height:190px;border-radius:10px}
