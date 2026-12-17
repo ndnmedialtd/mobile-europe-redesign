@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'me-redesign-d4'
 OUT = ROOT / 'me-redesign-d4a'
-VER = 'd4aa21'
+VER = 'd4aa40'
 OLD_W, NEW_W = 1240, 1108          # .wrap max-width including its 20px side padding: 1068px of content
 
 if OUT.exists():

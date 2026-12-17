@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mobile Europe – D4 homepage mockup</title>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto+Condensed:wght@400;500;600;700;900&family=Roboto:wght@300;400;500;600;700;800&family=Roboto+Slab:wght@400;500;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=d4a21">
+<link rel="stylesheet" href="styles.css?v=d4a40">
 <style>
 /* D2A: animate between pages (Chrome, Edge, Safari 18.2+; other browsers just load the page) */
 @view-transition{navigation:auto}
@@ -135,7 +135,7 @@
 </main>
 
 <main class="wrap wp-full has-anno">
-  <div class="sh"><h2>Downloads</h2><a href="white-papers.html">All downloads</a></div>
+  <div class="sh"><h2>Whitepapers</h2><a href="white-papers.html?f=whitepapers">All whitepapers</a></div>
   <div class="wp3 wp4"><a href="white-paper.html"><div class="pic"><img src="https://www.mobileeurope.co.uk/wp-content/uploads/2026/11/windriver-nov26-696x901.jpg" alt=""></div><h3>IDC Spotlight: Telco Core and IT Modernization – Cloud-Native Convergence Built for the AI Era</h3><div class="spon">Report · Wind River</div></a><a href="white-paper.html"><div class="pic"><img src="https://www.mobileeurope.co.uk/wp-content/uploads/2026/11/Detecting-and-Countering-Fraud-and-Revenue-Leakage-in-Mobile-Networks-Handbook-for-Fraud-Revenue-Assurance-Network-Teams-1-1-696x905.jpg" alt=""></div><h3>Detecting and Countering Fraud and Revenue Leakage in Mobile Networks</h3><div class="spon">Handbook · ENEA</div></a><a href="white-paper.html"><div class="pic"><img src="https://www.mobileeurope.co.uk/wp-content/uploads/2026/09/ISS-OnOff-Telecom-Case-Study-3-WP-696x844.jpg" alt=""></div><h3>There’s a Core for That</h3><div class="spon">White paper · Mavenir</div></a><a href="white-paper.html"><div class="pic"><img src="https://www.mobileeurope.co.uk/wp-content/uploads/2026/07/business-value-pathways-cover3-696x860.jpg" alt=""></div><h3>Outcomes first, autonomy follows: Business Value Pathways towards autonomous networks</h3><div class="spon">White paper · Ericsson</div></a></div>
 </main>
 
@@ -187,7 +187,7 @@
 </main>
 
 <div id="site-footer"></div>
-<script src="shared.js?v=d4a21"></script>
+<script src="shared.js?v=d4a40"></script>
 <script>
 // Cover page: rotate cover stories; reuse the site menu and search
 (function () {
@@ -248,11 +248,10 @@
     const sp = n.indexOf(' '), first = sp > 0 ? n.slice(0, sp) : n, rest = sp > 0 ? n.slice(sp + 1) : '';
     return `
     <a class="sn sn2 ${ev.cls}" href="${ev.href}">
-      <span class="sn2-days">${ev.topic ? `<span class="sn2-topic">${ev.topic}</span>` : ''}${d === 0 ? 'Today' : `<b class="sn2-d" data-d="${d}">${d}</b> ${d === 1 ? 'day' : 'days'}`}</span>
-      <div class="sn-lead"><img src="${U + img}" alt="" loading="lazy">${isNew(n) ? '<span class="sn-new">New</span>' : ''}</div>
+      <div class="sn-lead"><img src="${U + img}" alt="" loading="lazy">${isNew(n) ? '<span class="sn-new">New</span>' : ''}<span class="sn2-days">${d === 0 ? 'Speaking today' : `Speaking in <b class="sn2-d" data-d="${d}">${d}</b> ${d === 1 ? 'day' : 'days'}`}</span></div>
       <div class="sn2-body">
         <h3 class="sn2-name"><span>${first}</span> <span>${rest}</span></h3>
-        <p class="sn2-role">${r}, ${o}</p>
+        <p class="sn2-role">${r}, <b>${o}</b></p>
         <div class="sn2-loz"><p class="sn2-evt">${ev.title}</p><small class="sn2-when">${ev.name} • ${ev.when.replace(/ · /g, ' • ')}</small></div>
       </div>
     </a>`; }).join('');
